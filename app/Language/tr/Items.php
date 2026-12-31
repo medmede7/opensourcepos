@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Eklenen/Çıkarılan Adet.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Dip Nota izin ver',
     'amount_entry'                       => 'Miktar Girişi',
     'bulk_edit'                          => 'Toplu Düzenleme',

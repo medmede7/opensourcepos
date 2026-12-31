@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => '增/減庫存.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => '允許ALT描述',
     'amount_entry'                       => '金額輸入',
     'bulk_edit'                          => '批次編輯',

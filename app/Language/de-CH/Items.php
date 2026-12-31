@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Bestandsänderung',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Erlaube Alt. Bez.',
     'amount_entry'                       => '',
     'bulk_edit'                          => 'Sammeländerung',

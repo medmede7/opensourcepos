@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Mennyiség hozzáadása/elvétele',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Alternativ leirás eng.',
     'amount_entry'                       => '',
     'bulk_edit'                          => 'Tömeges módosítás',

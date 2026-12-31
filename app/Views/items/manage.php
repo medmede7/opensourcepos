@@ -9,6 +9,7 @@
  * @var string|null $start_date
  * @var string|null $end_date
  * @var array $selected_filters
+ * @var bool $can_add_to_cart
  */
 
 use App\Models\Employee;
@@ -23,6 +24,21 @@ use App\Models\Employee;
                 'index.php/items/generateBarcodes/' + table_support.selected_ids().join(':'),
                 '_blank'
             );
+        });
+
+        $('#add_to_cart').click(function() {
+            const $button = $(this).prop('disabled', true);
+
+            $.post('<?= site_url('sales/addItems') ?>', {'ids[]': table_support.selected_ids()}, function(response) {
+                $.notify(response.message, {type: response.success ? 'success' : 'danger'});
+                $.each(response.warnings, function(index, warning) {
+                    $.notify(warning, {type: 'warning'});
+                });
+                $('#table').bootstrapTable('uncheckAll');
+            }, 'json').fail(function() {
+                $.notify('<?= esc(lang('Sales.unable_to_add_item'), 'js') ?>', {type: 'danger'});
+                $button.prop('disabled', false);
+            });
         });
 
         $('#filters').on('hidden.bs.select', function(e) {
@@ -112,6 +128,11 @@ use App\Models\Employee;
         <button id="generate_barcodes" class="btn btn-default btn-sm print_hide" data-href="<?= "$controller_name/generateBarcodes" ?>" title="<?= lang('Items.generate_barcodes') ?>">
             <span class="glyphicon glyphicon-barcode">&nbsp;</span><?= lang('Items.generate_barcodes') ?>
         </button>
+        <?php if ($can_add_to_cart): ?>
+            <button id="add_to_cart" class="btn btn-default btn-sm print_hide" title="<?= lang('Items.add_to_cart') ?>">
+                <span class="glyphicon glyphicon-shopping-cart">&nbsp;</span><?= lang('Items.add_to_cart') ?>
+            </button>
+        <?php endif; ?>
         <?= form_input(['name' => 'daterangepicker', 'class' => 'form-control input-sm', 'id' => 'daterangepicker']) ?>
         <?= form_multiselect('filters[]', $filters, $selected_filters ?? [], [
             'id'                        => 'filters',

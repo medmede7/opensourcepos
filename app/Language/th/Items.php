@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'เพิ่ม/ลบ จำนวนสินค้าคงคลัง',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'แสดงข้อมูลเพิ่มเติม',
     'amount_entry'                       => 'จำนวนเงิน',
     'bulk_edit'                          => 'แก้ไขความจุ',

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Hisa ya kuongeza au kutoa.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Ruhusu Maelezo Mbadala',
     'amount_entry'                       => 'Uingizaji wa Kiasi',
     'bulk_edit'                          => 'Hariri kwa Wingi',

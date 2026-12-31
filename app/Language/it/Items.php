@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Inventario da aggiungere o sottrarre.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Permetti Descrizione alternativa',
     'amount_entry'                       => 'Importo Inserito',
     'bulk_edit'                          => 'Modifica collettiva',

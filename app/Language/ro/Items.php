@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Stoc de adăugat sau scăzut.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Permite descriere alternativă',
     'amount_entry'                       => 'Introducere sumă',
     'bulk_edit'                          => 'Editare în masă',

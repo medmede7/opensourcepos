@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Inventory to add or subtract.',
+    'add_to_cart'                        => 'Add to cart',
+    'added_to_cart'                      => 'Items added to the current sale: {count}.',
+    'added_to_cart_failed'               => 'Items not added (ID): {ids}.',
     'allow_alt_description'              => 'Allow Alternate Description',
     'amount_entry'                       => 'Amount Entry',
     'bulk_edit'                          => 'Bulk Edit',
