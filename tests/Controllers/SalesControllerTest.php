@@ -2263,8 +2263,8 @@ final class SalesControllerTest extends CIUnitTestCase
 
         $result = json_decode($response->getJSON(), true);
         $this->assertFalse($result['success']);
-        $this->assertStringContainsString((string) $deletedId, $result['message']);
-        $this->assertSame([$validId], array_map('intval', array_column($_SESSION['sales_cart'], 'item_id')));
+        $this->assertStringContainsString((string) $deletedId, (string) $result['message']);
+        $this->assertSame([$validId], array_map(intval(...), array_column($_SESSION['sales_cart'], 'item_id')));
     }
 
     public function testPostAddItems_RejectsItemWhenBarcodeMatchesItsId(): void
@@ -2276,7 +2276,7 @@ final class SalesControllerTest extends CIUnitTestCase
 
         $this->post('/sales/addItems', ['ids' => [(string) $selectedId]]);
 
-        $this->assertNotContains($barcodeItemId, array_map('intval', array_column($_SESSION['sales_cart'] ?? [], 'item_id')));
+        $this->assertNotContains($barcodeItemId, array_map(intval(...), array_column($_SESSION['sales_cart'] ?? [], 'item_id')));
     }
 
     public function testPostAddItems_AcceptsReturnModeWithNegativeQuantity(): void
