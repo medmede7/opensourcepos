@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'admin_cashups'              => '',
     'admin_cashups_desc'         => '',
@@ -27,11 +29,12 @@ return [
     'items'                      => 'Termékek',
     'items_desc'                 => 'Termékek hozzáadása, módosítása, törlése és keresése',
     'messages'                   => '',
-    'messages_desc'              => 'Send Messages to Customers, Suppliers, Employees et al.',
+    'messages_desc'              => '',
     'migrate'                    => '',
     'migrate_desc'               => '',
     'office'                     => '',
     'office_desc'                => '',
+    'plugins'                    => 'Bővítmények',
     'receivings'                 => 'Áruátvétel',
     'receivings_desc'            => 'Beszállítóktól érkező áruk átvétele',
     'reports'                    => 'Riportok',

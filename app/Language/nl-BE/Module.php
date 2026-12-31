@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'admin_cashups'              => '',
     'admin_cashups_desc'         => '',
@@ -27,11 +29,12 @@ return [
     'items'                      => 'Producten',
     'items_desc'                 => 'Zoek, bewerk, verwijder en voeg producten toe.',
     'messages'                   => '',
-    'messages_desc'              => 'Send Messages to Customers, Suppliers, Employees et al.',
+    'messages_desc'              => '',
     'migrate'                    => 'Migreer',
     'migrate_desc'               => 'Update de OSPOS database.',
     'office'                     => 'Kantoor',
     'office_desc'                => 'Toon kantoor menu modules.',
+    'plugins'                    => 'Plugins',
     'receivings'                 => 'Orders',
     'receivings_desc'            => 'Verwerk binnenkomende orders.',
     'reports'                    => 'Rapporten',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '',
     'add_payment'                       => '新增付款',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => '折扣',
     'customer_email'                    => '',
     'customer_location'                 => '',
-    'customer_mailchimp_status'         => '',
     'customer_optional'                 => '',
     'customer_required'                 => '',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => '查找/掃描產品或收貨單',
     'giftcard'                          => '禮金券',
     'giftcard_balance'                  => '',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => '禮金券編號',
     'group_by_category'                 => '',
     'group_by_type'                     => '',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => '產品名稱',
     'item_number'                       => '產品 #',
     'item_out_of_stock'                 => '產品缺貨',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => '移除客戶',
     'return'                            => '退貨',
     'rewards'                           => '',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => '',
     'rewards_remaining_balance'         => '',
     'sale'                              => '銷售',

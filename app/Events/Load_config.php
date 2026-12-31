@@ -4,8 +4,6 @@ namespace App\Events;
 
 use App\Libraries\MY_Migration;
 use App\Models\Appconfig;
-use CodeIgniter\Session\Handlers\DatabaseHandler;
-use CodeIgniter\Session\Handlers\FileHandler;
 use CodeIgniter\Session\Session;
 use Config\OSPOS;
 use Config\Services;
@@ -48,7 +46,7 @@ class Load_config
     {
         $languageCode = $config->settings['language_code'] ?? null;
 
-        if (empty($config->settings) || $languageCode === null) {
+        if ($config->settings === [] || $languageCode === null) {
             $config->settings['language'] = 'english';
             $config->settings['language_code'] = 'en';
             return;

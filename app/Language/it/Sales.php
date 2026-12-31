@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Aggiungi Pagamento',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Sconto',
     'customer_email'                    => '',
     'customer_location'                 => 'Località',
-    'customer_mailchimp_status'         => 'Stato Mailchimp',
     'customer_optional'                 => '(Opzionale)',
     'customer_required'                 => '(Richiesto)',
     'customer_total'                    => 'Totale',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Scansiona o Cerca Articolo o Scontrino',
     'giftcard'                          => 'Carta Regalo',
     'giftcard_balance'                  => 'Carta Regalo Bilancio',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Numero Carta Regalo',
     'group_by_category'                 => 'Raggruppa per Categoria',
     'group_by_type'                     => 'Raggruppa per Tipo',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Nome Articolo',
     'item_number'                       => 'Articolo #',
     'item_out_of_stock'                 => 'Articolo fuori stock.',
+    'item_total'                        => '',
     'key_browser'                       => 'Scorciatoie utili',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Rimuovi Cliente',
     'return'                            => 'Reso',
     'rewards'                           => 'Punti Raccolta',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Punti Fedeltà',
     'rewards_remaining_balance'         => 'Valore Punti Rimanenti è ',
     'sale'                              => 'Vendita',

@@ -3,6 +3,8 @@
 namespace Config;
 
 use App\Libraries\MY_Language;
+use App\Libraries\Plugins\PluginLogger;
+use App\Libraries\Plugins\PluginManager;
 use Locale;
 use HTMLPurifier;
 use HTMLPurifier_Config;
@@ -38,10 +40,6 @@ class Services extends BaseService
 
     /**
      * Responsible for loading the language string translations.
-     *
-     * @param string|null $locale
-     * @param bool $getShared
-     * @return MY_Language
      */
     public static function language(?string $locale = null, bool $getShared = true): MY_Language
     {
@@ -61,6 +59,33 @@ class Services extends BaseService
         return new MY_Language($locale);
     }
 
+    public static function pluginLogger(bool $getShared = true): PluginLogger
+    {
+        if ($getShared) {
+            return static::getSharedInstance('pluginLogger');
+        }
+
+        return new PluginLogger();
+    }
+
+    public static function pluginManager(bool $getShared = true): PluginManager
+    {
+        if ($getShared) {
+            return static::getSharedInstance('pluginManager');
+        }
+
+        $manager = new PluginManager();
+
+        if ($manager->canLoadPlugins()) {
+            $manager->discoverPlugins();
+            $manager->registerPluginEvents();
+        } else {
+            log_message('debug', 'PluginManager: skipping init, plugin_config table not found.');
+        }
+
+        return $manager;
+    }
+
     private static HTMLPurifier $htmlPurifier;
 
     public static function htmlPurifier($getShared = true): object
@@ -69,11 +94,11 @@ class Services extends BaseService
             return static::getSharedInstance('htmlPurifier');
         }
 
-        if (!isset(static::$htmlPurifier)) {
+        if (!isset(self::$htmlPurifier)) {
             $config = HTMLPurifier_Config::createDefault();
-            static::$htmlPurifier = new HTMLPurifier($config);
+            self::$htmlPurifier = new HTMLPurifier($config);
         }
 
-        return static::$htmlPurifier;
+        return self::$htmlPurifier;
     }
 }

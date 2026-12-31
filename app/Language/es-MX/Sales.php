@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Cuenta #',
     'add_payment'                       => 'Agregar Pago',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Descuento',
     'customer_email'                    => 'Correo electrónico',
     'customer_location'                 => 'Ubicación',
-    'customer_mailchimp_status'         => 'Estado de MailChimp',
     'customer_optional'                 => '(Obligatorio para pagos vencidos)',
     'customer_required'                 => '(Obligatorio)',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Buscar o escanear artículo o recibo',
     'giftcard'                          => 'Tarjeta de regalo',
     'giftcard_balance'                  => 'Balance de Tarjeta de Regalo',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Número de tarjeta de regalo',
     'group_by_category'                 => 'Grupo por Categoría',
     'group_by_type'                     => 'Grupo por Tipo',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Nombre del Artículo',
     'item_number'                       => 'Artículo #',
     'item_out_of_stock'                 => 'El artículo está agotado.',
+    'item_total'                        => '',
     'key_browser'                       => 'Atajos Útiles',
     'key_cancel'                        => 'Cancelar actual Cotización/Factura/Venta',
     'key_customer_search'               => 'Buscar Cliente',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Borrar cliente',
     'return'                            => 'Devolución',
     'rewards'                           => 'Puntos de recompensa',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Premios',
     'rewards_remaining_balance'         => 'Puntos de recompensa sobrante son: ',
     'sale'                              => 'Venta',

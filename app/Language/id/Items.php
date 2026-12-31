@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Tambah atau kurangi Inventori.',
     'allow_alt_description'              => 'Izinkan Deskripsi Alternatif',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Tidak Ada',
     'none_selected'                      => 'Anda belum memilih Barang untuk diubah',
     'nonstock'                           => 'Tidak ada stok',
+    'not_authorized'                      => '',
     'number_information'                 => 'Nomor Barang',
     'number_required'                    => 'Barcode harus diisi.',
     'one_or_multiple'                    => 'Item Barang',

@@ -1,24 +1,29 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Models;
 
+use App\Models\Employee;
+use App\Models\Stock_location;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
-use App\Models\Stock_location;
 use Tests\Support\DatabaseBootstrapTrait;
+use Tests\Support\EmployeeFixtureTrait;
 
-class Stock_locationTest extends CIUnitTestCase
+final class Stock_locationTest extends CIUnitTestCase
 {
     use DatabaseTestTrait;
     use DatabaseBootstrapTrait;
+    use EmployeeFixtureTrait;
 
     protected $migrate = true;
     protected $migrateOnce = true;
     protected $seedOnce = true;
     protected $refresh = true;
-    protected $namespace = null;
+    protected $namespace = 'App';
 
-    protected $stockLocation;
+    private $stockLocation;
 
     protected function setUp(): void
     {
@@ -29,11 +34,6 @@ class Stock_locationTest extends CIUnitTestCase
         session()->set('person_id', 1);
 
         $this->stockLocation = model(Stock_location::class);
-    }
-
-    protected function tearDown(): void
-    {
-        parent::tearDown();
     }
 
     private function nextSortOrder(): int
@@ -193,7 +193,7 @@ class Stock_locationTest extends CIUnitTestCase
 
     public function testDelete_ClearsSortOrder(): void
     {
-        $idA = $this->insertLocation('Xi', false, false);
+        $this->insertLocation('Xi', false, false);
         $idB = $this->insertLocation('Omicron', false, false);
 
         $result = $this->stockLocation->delete($idB);
@@ -213,7 +213,7 @@ class Stock_locationTest extends CIUnitTestCase
 
         $this->stockLocation->delete($idB);
 
-        $remainingIds = array_map('intval', array_column($this->stockLocation->getAll()->getResultArray(), 'location_id'));
+        $remainingIds = array_map(intval(...), array_column($this->stockLocation->getAll()->getResultArray(), 'location_id'));
 
         $this->assertContains($idA, $remainingIds);
         $this->assertNotContains($idB, $remainingIds);
@@ -221,9 +221,9 @@ class Stock_locationTest extends CIUnitTestCase
 
     public function testDelete_CompactsRemainingSortOrderAndAllowsSubsequentInsert(): void
     {
-        $idA = $this->insertLocation('Sigma', false, false);
+        $this->insertLocation('Sigma', false, false);
         $idB = $this->insertLocation('Tau', false, false);
-        $idC = $this->insertLocation('Upsilon', false, false);
+        $this->insertLocation('Upsilon', false, false);
 
         $this->stockLocation->delete($idB);
 
@@ -231,7 +231,7 @@ class Stock_locationTest extends CIUnitTestCase
             $this->db->table('stock_locations')->where('deleted', 0)->orderBy('sort_order', 'ASC')->get()->getResultArray(),
             'sort_order'
         );
-        $this->assertSame(range(0, count($remainingSortOrders) - 1), array_map('intval', $remainingSortOrders));
+        $this->assertSame(range(0, count($remainingSortOrders) - 1), array_map(intval(...), $remainingSortOrders));
 
         $locationData = ['location_name' => 'Phi New Location'];
 
@@ -265,8 +265,8 @@ class Stock_locationTest extends CIUnitTestCase
             ->orderBy('sort_order', 'ASC')
             ->get()
             ->getResultArray();
-        $remainingIds = array_map('intval', array_column($remainingRows, 'location_id'));
-        $remainingSortOrders = array_map('intval', array_column($remainingRows, 'sort_order'));
+        $remainingIds = array_map(intval(...), array_column($remainingRows, 'location_id'));
+        $remainingSortOrders = array_map(intval(...), array_column($remainingRows, 'sort_order'));
 
         $this->assertNotContains($idA, $remainingIds);
         $this->assertSame([$idC, $idB], array_values(array_intersect($remainingIds, [$idC, $idB])));
@@ -296,5 +296,64 @@ class Stock_locationTest extends CIUnitTestCase
             ->getRow();
 
         $this->assertSame($countBefore, (int) $savedRow->sort_order);
+    }
+
+    /**
+     * @param string[] $permissionIds
+     */
+    private function ensureModulePermissions(array $permissionIds): void
+    {
+        // Earlier tests in this class empty the permissions table; restore the module rows the grants below need.
+        foreach ($permissionIds as $permissionId) {
+            if ($this->db->table('permissions')->where('permission_id', $permissionId)->countAllResults() === 0) {
+                $this->db->table('permissions')->insert(['permission_id' => $permissionId, 'module_id' => $permissionId]);
+            }
+        }
+    }
+
+    public function testSaveValue_NewLocationDoesNotGrantEmployeesWithoutModule(): void
+    {
+        $this->ensureModulePermissions(['home', 'customers', 'items', 'sales', 'receivings']);
+        $employee = model(Employee::class);
+        $holderId = $this->createEmployee(grants: [
+            ['permission_id' => 'items', 'menu_group' => 'home'],
+            ['permission_id' => 'sales', 'menu_group' => 'home'],
+            ['permission_id' => 'receivings', 'menu_group' => 'home'],
+        ]);
+        $personId = $this->createEmployee(grants: [
+            ['permission_id' => 'home', 'menu_group' => 'home'],
+            ['permission_id' => 'customers', 'menu_group' => 'home'],
+        ]);
+
+        $first  = ['location_name' => 'Autogrant One'];
+        $second = ['location_name' => 'Autogrant Two'];
+        $this->assertTrue($this->stockLocation->saveValue($first, NEW_ENTRY));
+        $this->assertTrue($this->stockLocation->saveValue($second, NEW_ENTRY));
+
+        foreach (['items', 'sales', 'receivings'] as $module) {
+            $this->assertFalse($employee->has_grant($module . '_Autogrant_One', $personId));
+            $this->assertFalse($employee->has_grant($module . '_Autogrant_Two', $personId));
+            $this->assertFalse($employee->has_module_grant($module, $personId), "$module must stay locked");
+            $this->assertTrue($employee->has_grant($module . '_Autogrant_Two', $holderId), 'module holders still get the new location');
+        }
+    }
+
+    public function testSaveValue_RenameKeepsOnlyExistingGrantHolders(): void
+    {
+        $this->ensureModulePermissions(['home', 'items']);
+        $employee   = model(Employee::class);
+        $locationId = $this->insertLocation('Rename Before');
+        $personId   = $this->createEmployee(grants: [
+            ['permission_id' => 'home', 'menu_group' => 'home'],
+            ['permission_id' => 'items', 'menu_group' => 'home'],
+        ]);
+
+        $locationData = ['location_name' => 'Rename After'];
+        $this->assertTrue($this->stockLocation->saveValue($locationData, $locationId));
+
+        foreach (['items', 'sales', 'receivings'] as $module) {
+            $this->assertTrue($employee->has_grant($module . '_Rename_After', 1), 'previous holder keeps access');
+            $this->assertFalse($employee->has_grant($module . '_Rename_After', $personId), 'rename must not grant new employees');
+        }
     }
 }

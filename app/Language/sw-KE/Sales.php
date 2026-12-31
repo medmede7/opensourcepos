@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Nambari ya Akaunti',
     'add_payment'                       => 'Ongeza Malipo',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Punguzo',
     'customer_email'                    => 'Barua Pepe',
     'customer_location'                 => 'Mahali',
-    'customer_mailchimp_status'         => 'Hali ya MailChimp',
     'customer_optional'                 => '(Inahitajika kwa Malipo ya Madeni)',
     'customer_required'                 => '(Inahitajika)',
     'customer_total'                    => 'Jumla',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Tafuta au Changanua Bidhaa au Risiti',
     'giftcard'                          => 'Kadi ya Zawadi',
     'giftcard_balance'                  => 'Salio la Kadi ya Zawadi',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Namba ya Kadi ya Zawadi',
     'group_by_category'                 => 'Panga kwa Kategoria',
     'group_by_type'                     => 'Panga kwa Aina',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Jina la Bidhaa',
     'item_number'                       => 'Namba ya Bidhaa',
     'item_out_of_stock'                 => 'Bidhaa haina hisa.',
+    'item_total'                        => '',
     'key_browser'                       => 'Vifupisho vya Msaada',
     'key_cancel'                        => 'Ghairi Nukuu/Ankara/Mauzo ya Sasa',
     'key_customer_search'               => 'Tafuta Mteja',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Ondoa Mteja',
     'return'                            => 'Rudisha',
     'rewards'                           => 'Pointi za Zawadi',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Zawadi',
     'rewards_remaining_balance'         => 'Thamani ya pointi za zawadi zilizobaki ni ',
     'sale'                              => 'Mauzo',

@@ -19,7 +19,7 @@ class Supplier extends Person
         'tax_id',
         'deleted',
         'agency_name',
-        'category'
+        'category',
     ];
 
     /**
@@ -31,12 +31,9 @@ class Supplier extends Person
         $builder->join('people', 'people.person_id = suppliers.person_id');
         $builder->where('suppliers.person_id', $person_id);
 
-        return ($builder->get()->getNumRows() == 1);    // TODO: ===
+        return $builder->get()->getNumRows() == 1;
     }
 
-    /**
-     * Gets total of rows
-     */
     public function get_total_rows(): int
     {
         $builder = $this->db->table('suppliers');
@@ -73,36 +70,35 @@ class Supplier extends Person
         $builder->where('suppliers.person_id', $person_id);
         $query = $builder->get();
 
-        if ($query->getNumRows() == 1) {    // TODO: ===
+        if ($query->getNumRows() == 1) {
             return $query->getRow();
-        } else {
-            $person_obj = parent::getInfo(NEW_ENTRY);
-
-            // Get all the fields from supplier table
-            // Append those fields to base parent object, we have a complete empty object
-            foreach ($this->db->getFieldNames('suppliers') as $field) {
-                $person_obj->$field = '';
-            }
-
-            return $person_obj;
         }
+        $person_obj = parent::getInfo(NEW_ENTRY);
+
+        // Get all the fields from supplier table
+        // Append those fields to base parent object, we have a complete empty object
+        foreach ($this->db->getFieldNames('suppliers') as $field) {
+            $person_obj->{$field} = '';
+        }
+
+        return $person_obj;
     }
 
-    /**
-     * Gets information about multiple suppliers
-     */
-    public function get_multiple_info(array $person_ids): ResultInterface
+    public function getMultipleInfo(array $personIds, array $columns = []): array
     {
-        $builder = $this->db->table('suppliers');
-        $builder->join('people', 'people.person_id = suppliers.person_id');
-        $builder->whereIn('suppliers.person_id', $person_ids);
-        $builder->orderBy('last_name', 'asc');
-
-        return $builder->get();
+        $builder = $this->db->table('suppliers')
+            ->join('people', 'people.person_id = suppliers.person_id')
+            ->whereIn('suppliers.person_id', $personIds);
+        if ($columns !== []) {
+            $builder->select(implode(', ', $columns));
+        }
+        return $builder->get()->getResultArray();
     }
 
     /**
      * Inserts or updates a supplier
+     * @param array<string, mixed> $person_data
+     * @param array<string, mixed> $supplier_data
      */
     public function save_supplier(array &$person_data, array &$supplier_data, int $supplier_id = NEW_ENTRY): bool
     {
@@ -113,7 +109,7 @@ class Supplier extends Person
 
         if (parent::save_value($person_data, $supplier_id)) {
             $builder = $this->db->table('suppliers');
-            if ($supplier_id == NEW_ENTRY || !$this->exists($supplier_id)) {
+            if ($supplier_id === NEW_ENTRY || !$this->exists($supplier_id)) {
                 $supplier_data['person_id'] = $person_data['person_id'];
                 $success = $builder->insert($supplier_data);
             } else {
@@ -154,7 +150,7 @@ class Supplier extends Person
     /**
      * Get search suggestions to find suppliers
      */
-    public function get_search_suggestions(string $search, int $limit = 25, bool $unique = false): array    // TODO: Parent is looking for the 2nd parameter to be an int
+    public function get_search_suggestions(string $search, int $limit = 25, bool $unique = false): array
     {
         $suggestions = [];
 
@@ -227,7 +223,7 @@ class Supplier extends Person
         }
 
         // Only return $limit suggestions
-        if (count($suggestions) > $limit) {    // TODO: this can be replaced with return count($suggestions) > $limit ? array_slice($suggestions, 0, $limit) : $suggestions
+        if (count($suggestions) > $limit) {
             $suggestions = array_slice($suggestions, 0, $limit);
         }
 
@@ -248,11 +244,11 @@ class Supplier extends Person
     public function search(string $search, ?int $rows = 25, ?int $limit_from = 0, ?string $sort = 'last_name', ?string $order = 'asc', ?bool $count_only = false)
     {
         // Set default values on null
-        $rows = $rows ?? 25;
-        $limit_from = $limit_from ?? 0;
-        $sort = $sort ?? 'last_name';
-        $order = $order ?? 'asc';
-        $count_only = $count_only ?? false;
+        $rows ??= 25;
+        $limit_from ??= 0;
+        $sort ??= 'last_name';
+        $order ??= 'asc';
+        $count_only ??= false;
 
         $builder = $this->db->table('suppliers AS suppliers');
 
@@ -270,7 +266,7 @@ class Supplier extends Person
         $builder->orLike('email', $search);
         $builder->orLike('phone_number', $search);
         $builder->orLike('account_number', $search);
-        $builder->orLike('CONCAT(first_name, " ", last_name)', $search);    // TODO: According to PHPStorm, this line down to the return is repeated in Customer.php and Employee.php... perhaps refactoring a method in a library could be helpful?
+        $builder->orLike('CONCAT(first_name, " ", last_name)', $search);
         $builder->groupEnd();
         $builder->where('deleted', 0);
 
@@ -289,12 +285,13 @@ class Supplier extends Person
 
     /**
      * Return supplier categories
+     * @return array<int, mixed>
      */
     public function get_categories(): array
     {
         return [
             GOODS_SUPPLIER => lang('Suppliers.goods'),
-            COST_SUPPLIER => lang('Suppliers.cost')
+            COST_SUPPLIER => lang('Suppliers.cost'),
         ];
     }
 
@@ -305,10 +302,9 @@ class Supplier extends Person
      */
     public function get_category_name(int $supplier_type): string
     {
-        if ($supplier_type == 0) {
+        if ($supplier_type === 0) {
             return lang('Suppliers.goods');
-        } else {
-            return  lang('Suppliers.cost');
         }
+        return  lang('Suppliers.cost');
     }
 }

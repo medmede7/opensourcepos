@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Eklenen/Çıkarılan Adet.',
     'allow_alt_description'              => 'Dip Nota izin ver',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Hiçbiri',
     'none_selected'                      => 'Düzenlemek için ürün seçmediniz',
     'nonstock'                           => 'Stokta Olmayan',
+    'not_authorized'                      => '',
     'number_information'                 => 'Ürün No',
     'number_required'                    => 'Barkod alanı zorunludur.',
     'one_or_multiple'                    => 'ürün',

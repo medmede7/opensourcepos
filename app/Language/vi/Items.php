@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Hàng tồn kho để thêm hay bớt.',
     'allow_alt_description'              => 'Cho phép Mô tả thay thế',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Không',
     'none_selected'                      => 'Bạn chưa chọn bất kỳ một Hàng hóa nào để mà sửa',
     'nonstock'                           => 'Hết hàng',
+    'not_authorized'                      => '',
     'number_information'                 => 'Số hàng hóa',
     'number_required'                    => 'Trường Mã vạch là bắt buộc.',
     'one_or_multiple'                    => 'hàng hóa',

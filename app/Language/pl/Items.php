@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Ilość do dodania lub odjęcia.',
     'allow_alt_description'              => '',
@@ -76,6 +78,7 @@ return [
     'none'                               => '',
     'none_selected'                      => '',
     'nonstock'                           => '',
+    'not_authorized'                      => '',
     'number_information'                 => '',
     'number_required'                    => '',
     'one_or_multiple'                    => '',

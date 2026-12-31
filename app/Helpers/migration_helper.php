@@ -9,12 +9,13 @@ use Config\Database;
  * @param string $path Path to migration script.
  * @param bool $withTransaction Whether to wrap execution in a transaction.
  * @param BaseConnection|null $db Connection to use (defaults to the default connection).
+ * @param array|null $errors Optional out-parameter populated with error messages on failure.
  * @return bool Whether the migration executed successfully.
  */
-function executeScript(string $path, bool $withTransaction = false, ?BaseConnection $db = null): bool
+function executeScript(string $path, bool $withTransaction = false, ?BaseConnection $db = null, ?array &$errors = null): bool
 {
     $version = explode('_', basename($path, '.sql'), 2)[0];
-    log_message('info', "Migrating to $version (file: $path)");
+    log_message('info', "Migrating to {$version} (file: {$path})");
 
     $sqls = explode(';', file_get_contents($path));
     array_pop($sqls);
@@ -28,18 +29,24 @@ function executeScript(string $path, bool $withTransaction = false, ?BaseConnect
     $success = true; // whether *all* queries succeeded
     try {
         foreach ($sqls as $statement) {
-            $statement = "$statement;";
+            $statement = "{$statement};";
             $hadError = $withTransaction ? !$db->query($statement) : !$db->simpleQuery($statement);
 
             if ($hadError) {
                 $success = false;
                 foreach ($db->error() as $error) {
-                    log_message('error', "error: $error");
+                    log_message('error', "error: {$error}");
+                    if ($errors !== null) {
+                        $errors[] = $error;
+                    }
                 }
             }
         }
     } catch (Exception $e) {
-        log_message('error', "Could not migrate to $version: " . $e->getMessage());
+        log_message('error', "Could not migrate to {$version}: " . $e->getMessage());
+        if ($errors !== null) {
+            $errors[] = $e->getMessage();
+        }
         if ($withTransaction) {
             $db->transRollback();
         }
@@ -47,9 +54,9 @@ function executeScript(string $path, bool $withTransaction = false, ?BaseConnect
     }
 
     if ($success) {
-        log_message('info', "Successfully migrated to $version");
+        log_message('info', "Successfully migrated to {$version}");
     } else {
-        log_message('info', "Could not migrate to $version.");
+        log_message('info', "Could not migrate to {$version}.");
     }
 
     if ($withTransaction) {
@@ -65,11 +72,9 @@ function executeScript(string $path, bool $withTransaction = false, ?BaseConnect
  *
  * @param array $foreignKeys names of the foreign key constraints to drop
  * @param string $table name of the table the foreign key constraints are on
- * @return void
  */
 function dropForeignKeyConstraints(array $foreignKeys, string $table): void
 {
-    $db = Database::connect();
     $forge = Database::forge();
 
     foreach ($foreignKeys as $fk) {
@@ -82,7 +87,6 @@ function dropForeignKeyConstraints(array $foreignKeys, string $table): void
 
 /**
  * Removes the database prefix from the current database connection.
- * TODO: This function should be moved to a more global location since it may be needed outside of migrations.
  * @return string The prefix before overriding.
  */
 function overridePrefix(string $prefix = '', ?BaseConnection $db = null): string {
@@ -96,10 +100,6 @@ function overridePrefix(string $prefix = '', ?BaseConnection $db = null): string
 
 /**
  * Creates a primary key on the specified table and index column.
- *
- * @param string $table
- * @param string $index
- * @return void
  */
 function createPrimaryKey(string $table, string $index): void {
     if (! primaryKeyExists($table)) {
@@ -126,8 +126,6 @@ function createPrimaryKey(string $table, string $index): void {
  * for "no constraints found", so callers never proceed with schema changes on a
  * wrong assumption.
  *
- * @param string|null $table
- * @param string|null $column
  * @param BaseConnection|null $db Connection to use (defaults to the default connection).
  *
  * @return array containing the deleted constraints in case they need to be recreated after.
@@ -188,7 +186,7 @@ function dropAllForeignKeyConstraints(?string $table = null, ?string $column = n
             if (is_array($error) && !empty($error['message'])) {
                 $detail = (string) $error['message'];
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // A disconnected or mocked connection may not support error(); keep the default.
         }
 
@@ -204,18 +202,16 @@ function dropAllForeignKeyConstraints(?string $table = null, ?string $column = n
     foreach ($result->getResultArray() as $constraint) {
         $key = $constraint['TABLE_NAME'] . '.' . $constraint['CONSTRAINT_NAME'];
 
-        if (!isset($deletedConstraints[$key])) {
-            $deletedConstraints[$key] = [
-                'constraintName' => $constraint['CONSTRAINT_NAME'],
-                'tableName' => str_replace($db->DBPrefix, '', $constraint['TABLE_NAME']),
-                'columnName' => [],
-                'referencedTable' => str_replace($db->DBPrefix, '', $constraint['REFERENCED_TABLE_NAME']),
-                'referencedColumn' => [],
-                'onDelete' => $constraint['DELETE_RULE'],
-                'onUpdate' => $constraint['UPDATE_RULE'],
-                'seenPositions' => [],
-            ];
-        }
+        $deletedConstraints[$key] ??= [
+            'constraintName' => $constraint['CONSTRAINT_NAME'],
+            'tableName' => str_replace($db->DBPrefix, '', $constraint['TABLE_NAME']),
+            'columnName' => [],
+            'referencedTable' => str_replace($db->DBPrefix, '', $constraint['REFERENCED_TABLE_NAME']),
+            'referencedColumn' => [],
+            'onDelete' => $constraint['DELETE_RULE'],
+            'onUpdate' => $constraint['UPDATE_RULE'],
+            'seenPositions' => [],
+        ];
 
         $position = $constraint['ORDINAL_POSITION'];
         if (!isset($deletedConstraints[$key]['seenPositions'][$position])) {
@@ -232,7 +228,7 @@ function dropAllForeignKeyConstraints(?string $table = null, ?string $column = n
 
     $deletedConstraints = array_values($deletedConstraints);
 
-    if ($deletedConstraints) {
+    if ($deletedConstraints !== []) {
         $forge = Database::forge();
         foreach ($deletedConstraints as $foreignKey) {
             $forge->dropForeignKey($foreignKey['tableName'], $foreignKey['constraintName']);
@@ -244,10 +240,6 @@ function dropAllForeignKeyConstraints(?string $table = null, ?string $column = n
 
 /**
  * Deletes the specified index from the specified table.
- *
- * @param string $table
- * @param string $index
- * @return void
  */
 function deleteIndex(string $table, string $index): void {
     if (indexExists($table, $index)) {
@@ -259,17 +251,13 @@ function deleteIndex(string $table, string $index): void {
 /**
  * Checks if the specified index exists on the specified table.
  *
- * @param string $table
- * @param string $index
  * @param BaseConnection|null $db Connection to use (defaults to the default connection).
- *
- * @return bool
  *
  * @throws DatabaseException If the metadata query fails.
  */
 function indexExists(string $table, string $index, ?BaseConnection $db = null): bool {
     $db ??= Database::connect();
-    $result = $db->query('SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = \'' . $db->getPrefix() . "$table' AND index_name = '$index'");
+    $result = $db->query("SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = '" . $db->getPrefix() . "{$table}' AND index_name = '{$index}'");
 
     if ($result === false) {
         $detail = 'unknown error';
@@ -278,7 +266,7 @@ function indexExists(string $table, string $index, ?BaseConnection $db = null): 
             if (is_array($error) && !empty($error['message'])) {
                 $detail = (string) $error['message'];
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // A disconnected or mocked connection may not support error(); keep the default.
         }
 
@@ -296,16 +284,13 @@ function indexExists(string $table, string $index, ?BaseConnection $db = null): 
 /**
  * Checks if the specified table has a primary key.
  *
- * @param string $table
  * @param BaseConnection|null $db Connection to use (defaults to the default connection).
- *
- * @return bool
  *
  * @throws DatabaseException If the metadata query fails.
  */
 function primaryKeyExists(string $table, ?BaseConnection $db = null): bool {
     $db ??= Database::connect();
-    $result = $db->query('SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema = DATABASE() AND table_name = \'' . $db->getPrefix() . "$table' AND constraint_type = 'PRIMARY KEY'");
+    $result = $db->query("SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema = DATABASE() AND table_name = '" . $db->getPrefix() . "{$table}' AND constraint_type = 'PRIMARY KEY'");
 
     if ($result === false) {
         $detail = 'unknown error';
@@ -314,7 +299,7 @@ function primaryKeyExists(string $table, ?BaseConnection $db = null): bool {
             if (is_array($error) && !empty($error['message'])) {
                 $detail = (string) $error['message'];
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // A disconnected or mocked connection may not support error(); keep the default.
         }
 
@@ -330,7 +315,7 @@ function primaryKeyExists(string $table, ?BaseConnection $db = null): bool {
 }
 
 function recreateForeignKeyConstraints(array $constraints): void {
-    if ($constraints) {
+    if ($constraints !== []) {
         $forge = Database::forge();
         foreach ($constraints as $constraint) {
             $forge->addForeignKey($constraint['columnName'], $constraint['referencedTable'], $constraint['referencedColumn'], $constraint['onUpdate'], $constraint['onDelete'], $constraint['constraintName']);
@@ -342,8 +327,6 @@ function recreateForeignKeyConstraints(array $constraints): void {
 /**
  * Checks if a foreign key constraint exists in the specified table.
  *
- * @param string $constraintName
- * @param string $tableName
  * @return bool true when the constraint exists, false otherwise.
  */
 function foreignKeyExists(string $constraintName, string $tableName): bool {
@@ -371,7 +354,6 @@ function foreignKeyExists(string $constraintName, string $tableName): bool {
  *
  * @param string $table The name of the table.
  * @param string $column The name of the column to drop.
- * @return void
  */
 function dropColumnIfExists(string $table, string $column): void
 {
@@ -392,7 +374,7 @@ function dropColumnIfExists(string $table, string $column): void
         if ($query->getNumRows() > 0)
         {
             // Drop the column if it exists
-            $db->query("ALTER TABLE `" . $prefix . "$table` DROP COLUMN `$column`");
+            $db->query('ALTER TABLE `' . $prefix . "{$table}` DROP COLUMN `{$column}`");
         }
     } finally {
         overridePrefix($prefix);

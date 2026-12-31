@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Broj računa',
     'add_payment'                       => 'Plaćanje',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Popust',
     'customer_email'                    => 'E-mail kupca',
     'customer_location'                 => 'Mjesto kupca',
-    'customer_mailchimp_status'         => 'Status MailChimp-a',
     'customer_optional'                 => '(Potrebno za odloženo plaćanje)',
     'customer_required'                 => '(Obavezno)',
     'customer_total'                    => 'Ukupno',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Pronađi/Skeniraj artikal ili priznanicu',
     'giftcard'                          => 'Poklon kartica',
     'giftcard_balance'                  => 'Saldo poklon kartice',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Broj poklon kartice',
     'group_by_category'                 => 'Grupiraj po kategoriji',
     'group_by_type'                     => 'Grupiraj po tipu',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Naziv artikla',
     'item_number'                       => 'Barkod',
     'item_out_of_stock'                 => 'Artikal je rasprodan.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Uklonite kupca',
     'return'                            => 'Povrat',
     'rewards'                           => 'Nagradni bodovi',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Nagrade',
     'rewards_remaining_balance'         => 'Preostala vrijednost nagradnih bodova je ',
     'sale'                              => 'Prodaja',

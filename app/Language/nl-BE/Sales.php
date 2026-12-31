@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Btw-nummer',
     'add_payment'                       => 'Betaal',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Korting',
     'customer_email'                    => '',
     'customer_location'                 => '',
-    'customer_mailchimp_status'         => 'MailChimp staat',
     'customer_optional'                 => '(Optioneel)',
     'customer_required'                 => '(Vereist)',
     'customer_total'                    => 'Totaal',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Zoek/Scan Product of Ticket',
     'giftcard'                          => 'Cadeaubon',
     'giftcard_balance'                  => 'Cadeaubon Resterend',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Cadeaubon nummer',
     'group_by_category'                 => 'Per Categorie',
     'group_by_type'                     => 'Per Type',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Naam',
     'item_number'                       => 'Product #',
     'item_out_of_stock'                 => 'Product is niet meer in voorraad.',
+    'item_total'                        => '',
     'key_browser'                       => 'Handige Snelkoppelingen',
     'key_cancel'                        => 'Annuleert Huidige Offerte/Factuur/Verkoop',
     'key_customer_search'               => 'Klant Zoeken',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Verwijder Klant',
     'return'                            => 'Retour',
     'rewards'                           => 'Punten',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Spaarpunten',
     'rewards_remaining_balance'         => 'Saldo Spaarpunten is ',
     'sale'                              => 'Verkoop',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Přidat platbu',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Sleva',
     'customer_email'                    => '',
     'customer_location'                 => 'Místo',
-    'customer_mailchimp_status'         => 'Stav mailchimp',
     'customer_optional'                 => '(Volitelné)',
     'customer_required'                 => '(Vyžadováno)',
     'customer_total'                    => 'Celkem',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Najít nebo skenovat položku či účtenku',
     'giftcard'                          => 'Dárkový poukaz',
     'giftcard_balance'                  => '',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Číslo dárkového poukazu',
     'group_by_category'                 => 'Seskupit podle kategorií',
     'group_by_type'                     => 'Seskupit podle typu',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Název položky',
     'item_number'                       => 'Číslo položky',
     'item_out_of_stock'                 => 'Položka není skladem.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Odebrat zákazníka',
     'return'                            => 'Vratka',
     'rewards'                           => '',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => '',
     'rewards_remaining_balance'         => '',
     'sale'                              => '',

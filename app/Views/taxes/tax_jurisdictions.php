@@ -30,7 +30,7 @@
 <script type="text/javascript">
     // Validation and Submit Handling
     $(document).ready(function() {
-        let tax_jurisdictions_count = <?= sizeof($tax_jurisdictions) ?>;
+        let tax_jurisdictions_count = <?= count($tax_jurisdictions) ?>;
         if (tax_jurisdictions_count == 0) {
             tax_jurisdictions_count = 1;
         }
@@ -119,7 +119,7 @@
 
         <?php
         $i = 0;
-        foreach ($tax_jurisdictions as $tax_jurisdiction => $tax_jurisdiction_data) {
+        foreach ($tax_jurisdictions as $tax_jurisdiction_data) {
         ?>
             $('<?= '#jurisdiction_name_' . ++$i ?>').rules("add", {
                 requireTaxJurisdiction: true,

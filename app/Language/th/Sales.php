@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'บัญชี #',
     'add_payment'                       => 'เพิ่มบิล',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'ส่วนลด',
     'customer_email'                    => '',
     'customer_location'                 => '',
-    'customer_mailchimp_status'         => 'สถานะของระบบส่งเมล์เมล์ชิม',
     'customer_optional'                 => '(ต้องระบุวันที่ชำระเงิน)',
     'customer_required'                 => '(ต้องระบุ)',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'ค้นหา หรือ แสกนรายการ หรือ ใบเสร็จ',
     'giftcard'                          => 'บัตรของขวัญ',
     'giftcard_balance'                  => 'ยอดคงเหลือบัตรของขวัญ',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'เลขที่บัตรของขวัญ',
     'group_by_category'                 => 'กลุ่มตามหมวดหมู่',
     'group_by_type'                     => 'กลุ่มตามประเภท',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'ชื่อสินค้า',
     'item_number'                       => 'สินค้า #',
     'item_out_of_stock'                 => 'สินค้าจำหน่ายหมด',
+    'item_total'                        => '',
     'key_browser'                       => 'ความช่วยเหลือ',
     'key_cancel'                        => 'ยกเลิกใบเสนอราคา/ใบแจ้งหนี้ /ใบการขาย นี้',
     'key_customer_search'               => 'ค้นหาลูกค้า',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'ลบลูกค้า',
     'return'                            => 'คืน',
     'rewards'                           => 'คะแนนสะสม',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'คะแนนสะสม',
     'rewards_remaining_balance'         => 'คะแนนสะสมคงเหลือ ',
     'sale'                              => 'ขาย',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Λογαριασμός #',
     'add_payment'                       => 'Προσθήκη Πληρωμής',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Έκπτωση',
     'customer_email'                    => 'Διεύθυνση ηλεκτρονικού ταχυδρομείου',
     'customer_location'                 => 'Τοποθεσία',
-    'customer_mailchimp_status'         => 'Κατάσταση Mailchimp',
     'customer_optional'                 => '(Απαραίτητο για πληρωμές επί Πιστώσει)',
     'customer_required'                 => '(Απαραίτητο)',
     'customer_total'                    => 'Σύνολο',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Εύρεση ή Σκανάρισμα είδους ή Απόδειξης',
     'giftcard'                          => 'Δωροκάρτα',
     'giftcard_balance'                  => 'Υπόλοιπο Δωροκάρτας',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Αριθμός Δωροκάρτας',
     'group_by_category'                 => 'Ομαδοποίηση ανά Κατηγορία',
     'group_by_type'                     => 'Ομαδοποίηση ανά Είδος',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Όνομα Είδους',
     'item_number'                       => '# Είδους',
     'item_out_of_stock'                 => 'Το είδος δεν υπάρχει σε απόθεμα.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Αφαίρεση Πελάτη',
     'return'                            => 'Επιστροφή',
     'rewards'                           => 'Πόντοι Ανταμοιβής',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Ανταμοιβές',
     'rewards_remaining_balance'         => 'Η αξία των υπολειπόμενων πόντων ανταμοιβής είναι ',
     'sale'                              => 'Πώληση',

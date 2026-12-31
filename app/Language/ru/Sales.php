@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Счет №',
     'add_payment'                       => 'Добавить оплату',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Скидка',
     'customer_email'                    => 'Эл. почта',
     'customer_location'                 => 'Расположение',
-    'customer_mailchimp_status'         => 'Статус Mailchimp',
     'customer_optional'                 => '(Требуется для отложенной оплаты)',
     'customer_required'                 => '(Обязательно)',
     'customer_total'                    => 'Итог',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Найти или сканировать товар или чек',
     'giftcard'                          => 'Подарочная карта',
     'giftcard_balance'                  => 'Баланс подарочной карты',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Номер подарочной карты',
     'group_by_category'                 => 'Группировать по категориям',
     'group_by_type'                     => 'Группировать по типу',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Название товара',
     'item_number'                       => '№ товара',
     'item_out_of_stock'                 => 'Товар отсутствует в наличии.',
+    'item_total'                        => '',
     'key_browser'                       => 'Полезные сочетания клавиш',
     'key_cancel'                        => 'Отменяет текущее предложение/накладную/продажу',
     'key_customer_search'               => 'Поиск клиента',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Удалить клиента',
     'return'                            => 'Возврат',
     'rewards'                           => 'Бонусные баллы',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Награды',
     'rewards_remaining_balance'         => 'Остаток бонусных баллов составляет ',
     'sale'                              => 'Продажа',

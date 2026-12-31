@@ -31,7 +31,7 @@
         <div class="form-group form-group-sm">
             <?= form_label(lang('Attributes.definition_type'), 'definition_type', ['class' => 'control-label col-xs-3 text-danger required']) ?>
             <div class="col-xs-8">
-                <?= form_dropdown('definition_type', DEFINITION_TYPES, array_search($definition_info->definition_type, DEFINITION_TYPES), 'id="definition_type" class="form-control"') ?>
+                <?= form_dropdown('definition_type', DEFINITION_TYPES, array_search($definition_info->definition_type, DEFINITION_TYPES, true), 'id="definition_type" class="form-control"') ?>
             </div>
         </div>
 
@@ -206,7 +206,7 @@
             }
         });
 
-        const definition_values = <?= json_encode(array_map('esc', array_values($definition_values))) ?>;
+        const definition_values = <?= json_encode(array_map(esc(...), array_values($definition_values))) ?>;
         $.each(definition_values, function(index, element) {
             add_attribute_value(element);
         });

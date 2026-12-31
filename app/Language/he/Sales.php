@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'חשבון מס #',
     'add_payment'                       => 'הוסף תשלום',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'הנחה',
     'customer_email'                    => 'אימייל',
     'customer_location'                 => 'מיקום',
-    'customer_mailchimp_status'         => 'מצב Mailchimp',
     'customer_optional'                 => '(נדרש עבור תשלומים עתידיים)',
     'customer_required'                 => '(נדרש)',
     'customer_total'                    => 'סהכ',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'חיפוש או סריקה של פריט או קבלה',
     'giftcard'                          => 'כרטיס מתנה',
     'giftcard_balance'                  => 'מאזן כרטיס מתנה',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'מספר כרטיס מתנה',
     'group_by_category'                 => 'קבוצה או קטגוריה',
     'group_by_type'                     => 'קבוצה לפי סוג',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'שם פריט',
     'item_number'                       => 'פריט #',
     'item_out_of_stock'                 => 'הפריט לא במלאי.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'הסר לקוח',
     'return'                            => 'החזרה',
     'rewards'                           => 'נקודות פרס',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'פרסים',
     'rewards_remaining_balance'         => 'נקודות הפרס הנותרות הן ',
     'sale'                              => 'מכירה',

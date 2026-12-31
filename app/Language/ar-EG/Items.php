@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'الكمية المطلوب خصمها أو اضافتها.',
     'allow_alt_description'              => 'السماح بوصف بديل',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'لاشىء',
     'none_selected'                      => 'لم تختار أى أصناف لتحريرها',
     'nonstock'                           => 'غير مخزنة',
+    'not_authorized'                      => '',
     'number_information'                 => 'رقم الصنف',
     'number_required'                    => 'مطلوب UPC/EAN/ISBN رقم الباركود.',
     'one_or_multiple'                    => 'صنف/أصناف',

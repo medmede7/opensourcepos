@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => "ស្តុក\u{200b} សំរាប់បន្ថែម រឺក៏ដកទំនិញ។",
     'allow_alt_description'              => 'យល់ព្រម ចំពោះការពិព៌ណនា ផ្សេងទៀត',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'គ្មាន',
     'none_selected'                      => 'អ្នកមិនបានជ្រើសរើសទំនិញណាមួយសំរាប់កែប្រែនោះទេ',
     'nonstock'                           => 'មិនមានស្ដុក',
+    'not_authorized'                      => '',
     'number_information'                 => 'លេខរបស់ទំនិញ',
     'number_required'                    => 'ត្រូវការលេខកូតចាំបាច់។',
     'one_or_multiple'                    => 'ទំនិញ',

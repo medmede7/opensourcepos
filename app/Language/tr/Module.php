@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'admin_cashups'              => '',
     'admin_cashups_desc'         => '',
@@ -27,11 +29,12 @@ return [
     'items'                      => 'Ürünler',
     'items_desc'                 => 'Ekleme, değiştirme, silme ve arama.',
     'messages'                   => '',
-    'messages_desc'              => 'Send Messages to Customers, Suppliers, Employees et al.',
+    'messages_desc'              => '',
     'migrate'                    => 'Göç',
     'migrate_desc'               => 'Database güncelleme.',
     'office'                     => 'Yönetim',
     'office_desc'                => 'Yönetim modülleri.',
+    'plugins'                    => 'Eklentiler',
     'receivings'                 => 'Alımlar',
     'receivings_desc'            => 'Alım işlemleri.',
     'reports'                    => 'Raporlar',

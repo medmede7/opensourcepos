@@ -23,7 +23,7 @@ class Item_kit extends Model
         'item_id',
         'kit_discount',
         'kit_discount_type',
-        'price_option'
+        'price_option',
     ];
 
     /**
@@ -34,7 +34,7 @@ class Item_kit extends Model
         $builder = $this->db->table('item_kits');
         $builder->where('item_kit_id', $item_kit_id);
 
-        return ($builder->get()->getNumRows() == 1);    // TODO: ===
+        return $builder->get()->getNumRows() == 1;
     }
 
     /**
@@ -46,11 +46,10 @@ class Item_kit extends Model
             // KIT #
             $pieces = explode(' ', $item_kit_id);
 
-            if ((count($pieces) == 2) && preg_match('/(KIT)/i', $pieces[0])) {    // TODO: === ... perhaps think about converting this to ternary notation
+            if ((count($pieces) === 2) && preg_match('/(KIT)/i', $pieces[0])) {
                 return $this->exists($pieces[1]);
-            } else {
-                return $this->item_number_exists($item_kit_id);
             }
+            return $this->item_number_exists($item_kit_id);
         }
 
         return false;
@@ -76,12 +75,9 @@ class Item_kit extends Model
             $builder->where('item_kit_id !=', (int) $item_kit_id);
         }
 
-        return ($builder->get()->getNumRows() >= 1);
+        return $builder->get()->getNumRows() >= 1;
     }
 
-    /**
-     * Gets total of rows
-     */
     public function get_total_rows(): int
     {
         $builder = $this->db->table('item_kits');
@@ -128,19 +124,18 @@ class Item_kit extends Model
 
         $query = $builder->get();
 
-        if ($query->getNumRows() == 1) {    // TODO: ===
+        if ($query->getNumRows() == 1) {
             return $query->getRow();
-        } else {
-            // Get empty base parent object, as $item_kit_id is NOT an item kit
-            $item_obj = new stdClass();
-
-            // Get all the fields from items table
-            foreach ($this->db->getFieldNames('item_kits') as $field) {
-                $item_obj->$field = '';
-            }
-
-            return $item_obj;
         }
+        // Get empty base parent object, as $item_kit_id is NOT an item kit
+        $item_obj = new stdClass();
+
+        // Get all the fields from items table
+        foreach ($this->db->getFieldNames('item_kits') as $field) {
+            $item_obj->{$field} = '';
+        }
+
+        return $item_obj;
     }
 
     /**
@@ -157,11 +152,12 @@ class Item_kit extends Model
 
     /**
      * Inserts or updates an item kit
+     * @param array<string, mixed> $item_kit_data
      */
     public function save_value(array &$item_kit_data, int $item_kit_id = NEW_ENTRY): bool
     {
         $builder = $this->db->table('item_kits');
-        if ($item_kit_id == NEW_ENTRY || !$this->exists($item_kit_id)) {
+        if ($item_kit_id === NEW_ENTRY || !$this->exists($item_kit_id)) {
             if ($builder->insert($item_kit_data)) {
                 $item_kit_data['item_kit_id'] = $this->db->insertID();
 
@@ -197,11 +193,6 @@ class Item_kit extends Model
         return $builder->delete();
     }
 
-    /**
-     * @param string $search
-     * @param int $limit
-     * @return array
-     */
     public function get_search_suggestions(string $search, int $limit = 25): array
     {
         $suggestions = [];
@@ -248,11 +239,21 @@ class Item_kit extends Model
     public function search(string $search, ?int $rows = 0, ?int $limit_from = 0, ?string $sort = 'name', ?string $order = 'asc', ?bool $count_only = false)
     {
         // Set default values
-        if ($rows == null) $rows = 0;
-        if ($limit_from == null) $limit_from = 0;
-        if ($sort == null) $sort = 'name';
-        if ($order == null) $order = 'asc';
-        if ($count_only == null) $count_only = false;
+        if ($rows == null) {
+            $rows = 0;
+        }
+        if ($limit_from == null) {
+            $limit_from = 0;
+        }
+        if ($sort == null) {
+            $sort = 'name';
+        }
+        if ($order == null) {
+            $order = 'asc';
+        }
+        if ($count_only == null) {
+            $count_only = false;
+        }
 
         $builder = $this->db->table('item_kits');
 

@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Models;
 
 use App\Models\Item_quantity;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
+use stdClass;
 use Tests\Support\ConcurrentDbRaceTrait;
 use Tests\Support\DatabaseBootstrapTrait;
 use Tests\Support\ItemFixtureTrait;
@@ -17,7 +20,7 @@ use Tests\Support\ItemFixtureTrait;
  * deliberately no floor guard here (see the fix's scope note) — negative
  * stock is allowed today and this fix does not change that.
  */
-class ItemQuantityTest extends CIUnitTestCase
+final class ItemQuantityTest extends CIUnitTestCase
 {
     use DatabaseTestTrait;
     use DatabaseBootstrapTrait;
@@ -27,7 +30,7 @@ class ItemQuantityTest extends CIUnitTestCase
     protected $migrate     = true;
     protected $migrateOnce = true;
     protected $refresh     = false;
-    protected $namespace   = null;
+    protected $namespace   = 'App';
 
     private const LOCATION_ID = 1;
 
@@ -45,6 +48,31 @@ class ItemQuantityTest extends CIUnitTestCase
             'location_id' => self::LOCATION_ID,
             'quantity'    => $quantity,
         ]);
+    }
+
+    public function testGetItemQuantity_ReturnsZeroWithoutCreatingAMissingRow(): void
+    {
+        $itemId = $this->createTestItem();
+        $model = model(Item_quantity::class);
+
+        $row = $model->get_item_quantity($itemId, self::LOCATION_ID);
+
+        $this->assertInstanceOf(stdClass::class, $row);
+        $this->assertSame($itemId, $row->item_id);
+        $this->assertSame(self::LOCATION_ID, $row->location_id);
+        $this->assertSame(0, $row->quantity);
+        $this->assertFalse($model->exists($itemId, self::LOCATION_ID));
+    }
+
+    public function testGetItemQuantity_PreservesStoredFractionalStock(): void
+    {
+        $itemId = $this->createTestItem();
+        $this->createItemQuantityRow($itemId, -1.375);
+
+        $row = model(Item_quantity::class)->get_item_quantity($itemId, self::LOCATION_ID);
+
+        $this->assertInstanceOf(stdClass::class, $row);
+        $this->assertSame(-1.375, (float) $row->quantity);
     }
 
     public function testDecrementQuantitySucceeds(): void

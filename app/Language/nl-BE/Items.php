@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Correctie hoeveelheid.',
     'allow_alt_description'              => 'Aanpasbare omschrijving',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Geen',
     'none_selected'                      => 'U hebt geen producten geselecteerd',
     'nonstock'                           => 'Geen Stock',
+    'not_authorized'                      => '',
     'number_information'                 => 'Productnummer',
     'number_required'                    => 'Barcode is een verplicht veld.',
     'one_or_multiple'                    => 'product(en) verwijderd',

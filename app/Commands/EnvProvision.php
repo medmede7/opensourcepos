@@ -52,6 +52,7 @@ class EnvProvision extends BaseCommand
 
         if ($key !== '' && strlen($key) >= 64) {
             CLI::write('encryption.key     : CI4 key already present', 'green');
+            $this->makeEnvReadableByWebServer();
             CLI::newLine();
 
             return;
@@ -93,11 +94,36 @@ class EnvProvision extends BaseCommand
             }
         }
 
+        $this->makeEnvReadableByWebServer();
+
         CLI::newLine();
         CLI::write('env:provision complete.', 'green');
         CLI::newLine();
     }
 
+    private function makeEnvReadableByWebServer(): void
+    {
+        $envPath = config('SecurityEnv')->envPath;
+
+        // Opt-in: only repair ownership when the deployment names the web
+        // server's group (the bundled docker-compose.yml sets www-data).
+        // Other installs may use a different PHP-FPM group, so leave their
+        // .env ownership and mode untouched.
+        $group = getenv('OSPOS_ENV_GROUP');
+
+        if ($group === false || $group === '' || !is_file($envPath) || !function_exists('chgrp')) {
+            return;
+        }
+
+        // Only tighten to 0640 if the group change succeeded.
+        if (@chgrp($envPath, $group)) {
+            @chmod($envPath, 0640);
+        }
+    }
+
+    /**
+     * @param array<string, string> $plain
+     */
     private function anyNonEmpty(array $plain): bool
     {
         foreach ($plain as $value) {
@@ -113,7 +139,7 @@ class EnvProvision extends BaseCommand
     {
         try {
             $appConfig = model('Appconfig');
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
 
@@ -122,7 +148,7 @@ class EnvProvision extends BaseCommand
                 if ($appConfig->get_value($col) !== '') {
                     return true;
                 }
-            } catch (Exception $e) {
+            } catch (Exception) {
                 return false;
             }
         }

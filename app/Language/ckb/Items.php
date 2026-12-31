@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'زیادکردن یان کەمکردنی جەرد.',
     'allow_alt_description'              => 'ڕێگە بدە بە دەربارەی جێگرەوە',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'هیچیان',
     'none_selected'                      => 'تۆ هیچ ئایتمێکت هەڵنەبژاردووە بۆ دەستکاریکردن',
     'nonstock'                           => 'لە کۆگادانەنراو',
+    'not_authorized'                      => '',
     'number_information'                 => 'ژمارەی ئایتم',
     'number_required'                    => 'خانەی باڕکۆد پێویستە.',
     'one_or_multiple'                    => 'ئایتم(ەکان)',

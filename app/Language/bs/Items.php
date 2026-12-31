@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Zaliha za dodavanje ili oduzimanje.',
     'allow_alt_description'              => 'Dozvoli Alt opis',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Nijedan',
     'none_selected'                      => 'Niste odabrali nijedan artikal za uređivanje',
     'nonstock'                           => 'Bez zaliha',
+    'not_authorized'                      => '',
     'number_information'                 => 'Redni broj',
     'number_required'                    => 'Barkod je obavezno polje.',
     'one_or_multiple'                    => 'artikal(i)',

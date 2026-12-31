@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Controllers;
 
+use App\Models\Appconfig;
 use App\Models\Stock_location;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
@@ -12,7 +15,7 @@ use Tests\Support\DatabaseBootstrapTrait;
 use Tests\Support\EmployeeFixtureTrait;
 use Tests\Support\TaxFixtureTrait;
 
-class ConfigControllerTest extends CIUnitTestCase
+final class ConfigControllerTest extends CIUnitTestCase
 {
     use DatabaseTestTrait;
     use DatabaseBootstrapTrait;
@@ -24,9 +27,9 @@ class ConfigControllerTest extends CIUnitTestCase
     protected $migrate     = true;
     protected $migrateOnce = true;
     protected $refresh     = false;
-    protected $namespace   = null;
+    protected $namespace   = 'App';
 
-    protected Stock_location $stock_location;
+    private Stock_location $stock_location;
 
     protected function setUp(): void
     {
@@ -64,7 +67,7 @@ class ConfigControllerTest extends CIUnitTestCase
 
         $response = $this->post('/config/saveEmail', [
             'protocol' => 'sendmail',
-            'mailpath' => '/usr/sbin/sendmail'
+            'mailpath' => '/usr/sbin/sendmail',
         ]);
 
         $response->assertStatus(200);
@@ -78,7 +81,7 @@ class ConfigControllerTest extends CIUnitTestCase
 
         $response = $this->post('/config/saveEmail', [
             'protocol' => 'sendmail',
-            'mailpath' => '/usr/local/bin/sendmail.local'
+            'mailpath' => '/usr/local/bin/sendmail.local',
         ]);
 
         $response->assertStatus(200);
@@ -92,7 +95,7 @@ class ConfigControllerTest extends CIUnitTestCase
 
         $response = $this->post('/config/saveEmail', [
             'protocol' => 'mail',
-            'mailpath' => ''
+            'mailpath' => '',
         ]);
 
         $response->assertStatus(200);
@@ -106,7 +109,7 @@ class ConfigControllerTest extends CIUnitTestCase
 
         $response = $this->post('/config/saveEmail', [
             'protocol' => 'sendmail',
-            'mailpath' => ''
+            'mailpath' => '',
         ]);
 
         $response->assertStatus(200);
@@ -121,7 +124,7 @@ class ConfigControllerTest extends CIUnitTestCase
 
         $response = $this->post('/config/saveEmail', [
             'protocol' => 'smtp',
-            'mailpath' => '/usr/sbin/sendmail; cat /etc/passwd'
+            'mailpath' => '/usr/sbin/sendmail; cat /etc/passwd',
         ]);
 
         $response->assertStatus(200);
@@ -138,7 +141,7 @@ class ConfigControllerTest extends CIUnitTestCase
 
         $response = $this->post('/config/saveEmail', [
             'protocol' => 'sendmail',
-            'mailpath' => '/usr/sbin/sendmail; cat /etc/passwd'
+            'mailpath' => '/usr/sbin/sendmail; cat /etc/passwd',
         ]);
 
         $response->assertStatus(200);
@@ -153,7 +156,7 @@ class ConfigControllerTest extends CIUnitTestCase
 
         $response = $this->post('/config/saveEmail', [
             'protocol' => 'sendmail',
-            'mailpath' => '/usr/sbin/sendmail -t -i'
+            'mailpath' => '/usr/sbin/sendmail -t -i',
         ]);
 
         $response->assertStatus(200);
@@ -163,6 +166,9 @@ class ConfigControllerTest extends CIUnitTestCase
 
     // ========== postSaveLocale: payment_reference_code_min / max ==========
 
+    /**
+     * @param array<string, string> $overrides
+     */
     private function baseLocalePayload(array $overrides = []): array
     {
         return array_merge([
@@ -170,8 +176,8 @@ class ConfigControllerTest extends CIUnitTestCase
             'currency_symbol'  => '$',
             'currency_code'    => 'USD',
             'timezone'         => 'UTC',
-            'dateformat'       => 'Y-m-d',
-            'timeformat'       => 'H:i',
+            'dateformat'       => 'm/d/Y',
+            'timeformat'       => 'H:i:s',
             'number_locale'    => 'en_US',
             'currency_decimals' => '2',
             'tax_decimals'     => '2',
@@ -326,8 +332,87 @@ class ConfigControllerTest extends CIUnitTestCase
         $this->assertFalse($result['success']);
     }
 
+    // ========== postSaveLocale: dateformat / timeformat allow-list ==========
+
+    public function testSaveLocale_RejectsMaliciousDateFormat(): void
+    {
+        $this->resetSession();
+
+        $response = $this->post('/config/saveLocale', $this->baseLocalePayload([
+            'dateformat' => '");(()=>{})["\143\157\156\163\164\162\165\143\164\157\162"]("\141\154\145\162\164(1)")();//',
+        ]));
+
+        $response->assertStatus(200);
+        $result = json_decode($response->getJSON(), true);
+        $this->assertFalse($result['success']);
+        $this->assertStringContainsString('date format', strtolower($result['message']));
+    }
+
+    public function testSaveLocale_RejectsMaliciousTimeFormat(): void
+    {
+        $this->resetSession();
+
+        $response = $this->post('/config/saveLocale', $this->baseLocalePayload([
+            'timeformat' => '");(()=>{})["\141\154\145\162\164(1)"]();//',
+        ]));
+
+        $response->assertStatus(200);
+        $result = json_decode($response->getJSON(), true);
+        $this->assertFalse($result['success']);
+        $this->assertStringContainsString('time format', strtolower($result['message']));
+    }
+
+    public function testSaveLocale_RejectsUnknownDateFormat(): void
+    {
+        $this->resetSession();
+
+        $response = $this->post('/config/saveLocale', $this->baseLocalePayload([
+            'dateformat' => 'Y-m-d',
+        ]));
+
+        $response->assertStatus(200);
+        $result = json_decode($response->getJSON(), true);
+        $this->assertFalse($result['success']);
+    }
+
+    public function testMaliciousDateFormat_RendersJsonEncoded(): void
+    {
+        $personId = $this->createEmployee(grants: [
+            ['permission_id' => 'taxes', 'menu_group' => 'office'],
+        ]);
+        $this->withSession(['person_id' => $personId, 'menu_group' => 'office']);
+
+        $payload = '");(()=>{})["\143\157\156\163\164\162\165\143\164\157\162"]("\141\154\145\162\164(1)")();//';
+
+        $this->db->table('app_config')->replace(['key' => 'dateformat', 'value' => $payload]);
+        config(OSPOS::class)->update_settings();
+
+        try {
+            $response = $this->get('/taxes');
+            $response->assertStatus(200);
+            $body = $response->getBody();
+            $encodedDate = json_encode(
+                dateformat_momentjs($payload),
+                JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_THROW_ON_ERROR
+            );
+            
+            $this->assertStringContainsString(
+                'moment().format(' . substr($encodedDate, 0, -1) . ' ',
+                $body
+            );
+            $this->assertStringContainsString('moment().format("\u0022);', $body);
+            $this->assertStringNotContainsString('format("");', $body);
+        } finally {
+            $this->db->table('app_config')->replace(['key' => 'dateformat', 'value' => 'm/d/Y']);
+            config(OSPOS::class)->update_settings();
+        }
+    }
+
     // ========== postSaveGeneral: theme validation ==========
 
+    /**
+     * @param array<string, string> $overrides
+     */
     private function baseGeneralPayload(array $overrides = []): array
     {
         return array_merge([
@@ -471,6 +556,55 @@ class ConfigControllerTest extends CIUnitTestCase
         $this->assertTrue($result['success']);
     }
 
+    public function testSaveTax_RejectsUnicodeMinusDefaultTaxRate(): void
+    {
+        $this->resetSession();
+
+        $response = $this->post('/config/saveTax', $this->baseTaxPayload([
+            'default_tax_1_rate' => "\u{2212}5",
+        ]));
+
+        $response->assertStatus(200);
+        $result = json_decode($response->getJSON(), true);
+        $this->assertFalse($result['success']);
+    }
+
+    public function testSaveTax_RejectsNonNumericDefaultTaxRate(): void
+    {
+        $this->resetSession();
+
+        $response = $this->post('/config/saveTax', $this->baseTaxPayload([
+            'default_tax_2_rate' => 'abc',
+        ]));
+
+        $response->assertStatus(200);
+        $result = json_decode($response->getJSON(), true);
+        $this->assertFalse($result['success']);
+    }
+
+    public function testSaveTax_ParsesDefaultTaxRateInCommaDecimalLocale(): void
+    {
+        $this->resetSession();
+
+        $appconfig = model(Appconfig::class);
+        $appconfig->save(['number_locale' => 'de_DE']);
+
+        try {
+            $response = $this->post('/config/saveTax', $this->baseTaxPayload([
+                'default_tax_1_rate' => '19,000',
+                'default_tax_2_rate' => '7,5',
+            ]));
+
+            $response->assertStatus(200);
+            $result = json_decode($response->getJSON(), true);
+            $this->assertTrue($result['success']);
+            $this->assertEquals(19, (float) $appconfig->get_value('default_tax_1_rate'));
+            $this->assertSame(7.5, (float) $appconfig->get_value('default_tax_2_rate'));
+        } finally {
+            $appconfig->save(['number_locale' => 'en_US']);
+        }
+    }
+
     // ========== postSaveLocations ==========
 
     public function testPostSaveLocations_RejectsNonArrayPayload(): void
@@ -533,7 +667,7 @@ class ConfigControllerTest extends CIUnitTestCase
             ->get()
             ->getRow();
 
-        $this->assertNotNull($row);
+        $this->assertInstanceOf(\stdClass::class, $row);
 
         $permissionCount = $this->db->table('permissions')
             ->where('location_id', $row->location_id)
@@ -619,7 +753,7 @@ class ConfigControllerTest extends CIUnitTestCase
             ->get()
             ->getRow();
 
-        $this->assertNotNull($newRow);
+        $this->assertInstanceOf(\stdClass::class, $newRow);
         $this->assertLessThan(
             (int) $this->db->table('stock_locations')->where('location_id', $existingId)->get()->getRow()->sort_order,
             (int) $newRow->sort_order

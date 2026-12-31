@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'הוספה או החסרה של מלאי.',
     'allow_alt_description'              => 'אפשר תיאור חלופי',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'ריק',
     'none_selected'                      => 'לא בחרת פריט כלשהו לעריכה',
     'nonstock'                           => 'לא במלאי',
+    'not_authorized'                      => '',
     'number_information'                 => 'מספר פריט',
     'number_required'                    => 'ברקוד הינו שדה חובה.',
     'one_or_multiple'                    => 'פריט(ים)',

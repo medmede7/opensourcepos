@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'حساب #',
     'add_payment'                       => 'افزودن پرداخت',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'تخفیف',
     'customer_email'                    => 'پست الکترونیک',
     'customer_location'                 => 'محل',
-    'customer_mailchimp_status'         => 'وضعیت Mailchimp',
     'customer_optional'                 => '(مورد نیاز برای پرداخت مقررات)',
     'customer_required'                 => '(ضروری)',
     'customer_total'                    => 'جمع',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'یافتن یا اسکن کردن مورد یا رسید',
     'giftcard'                          => 'کارت هدیه',
     'giftcard_balance'                  => 'مانده کارت هدیه',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'شماره کارت هدیه',
     'group_by_category'                 => 'گروه بر اساس طبقه بندی',
     'group_by_type'                     => 'گروه براساس نوع',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'نام مورد',
     'item_number'                       => 'مورد #',
     'item_out_of_stock'                 => 'مورد خارج از بورس.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'حذف مشتری',
     'return'                            => 'برگشت',
     'rewards'                           => 'امتیاز پاداش',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'پاداش',
     'rewards_remaining_balance'         => 'امتیاز باقی مانده مقدار باقی مانده است',
     'sale'                              => 'فروش',

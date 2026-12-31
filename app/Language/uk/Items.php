@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Додати/видалити товар.',
     'allow_alt_description'              => 'Дозволити альтернативний опис',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Нічого',
     'none_selected'                      => 'Ви не обрали жодного товару для редагування',
     'nonstock'                           => 'Немає в наявності',
+    'not_authorized'                      => '',
     'number_information'                 => 'Номер товару',
     'number_required'                    => 'Штрих-код - обов\'язкове поле.',
     'one_or_multiple'                    => 'Товар(и)',

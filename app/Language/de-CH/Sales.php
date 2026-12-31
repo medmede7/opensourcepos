@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Zahlung',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => '',
     'customer_email'                    => '',
     'customer_location'                 => '',
-    'customer_mailchimp_status'         => '',
     'customer_optional'                 => '',
     'customer_required'                 => '',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Finde/Scanne Artikel oder Quittung',
     'giftcard'                          => 'Gutschein',
     'giftcard_balance'                  => 'Gutschein Restwert',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Gutschein Nr.',
     'group_by_category'                 => '',
     'group_by_type'                     => '',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Artikelname',
     'item_number'                       => 'Artikel-Nr.',
     'item_out_of_stock'                 => 'Artikel ist nicht am Lager',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Entferne Kunde',
     'return'                            => 'Retoure',
     'rewards'                           => '',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => '',
     'rewards_remaining_balance'         => '',
     'sale'                              => 'Verkauf',

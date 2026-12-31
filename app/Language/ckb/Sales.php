@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'هەژمار #',
     'add_payment'                       => 'زیادکردنی پارەدان',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'داشکاندن',
     'customer_email'                    => 'ئیمەیڵ',
     'customer_location'                 => 'ناونیشان',
-    'customer_mailchimp_status'         => 'دۆخی بەکارهێنان مایلچیمپ',
     'customer_optional'                 => '(پێویستە بۆئەو پارانەی دەبێت بدرێت)',
     'customer_required'                 => '(پێویستە)',
     'customer_total'                    => 'کۆی گشتی',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'دۆزینەوە یان سکانکردنی ئایتم یان پسوڵە',
     'giftcard'                          => 'کارتی دیاری',
     'giftcard_balance'                  => 'باڵانسی کارتی دیاری',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'ژمارەی کارتی دیاری',
     'group_by_category'                 => 'گروپ بەپێی پۆلێن',
     'group_by_type'                     => 'گروپ بەپێی جۆر',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'ناوی ئایتم',
     'item_number'                       => 'ئایتم #',
     'item_out_of_stock'                 => 'ئایتم لە کۆگادا تەواو بووە.',
+    'item_total'                        => '',
     'key_browser'                       => 'کورتە ڕێگای یارمەتیدەر',
     'key_cancel'                        => 'هەڵوەشاندنەوەی دەرخستەی نرخ/فاکتورە/فرۆشتن',
     'key_customer_search'               => 'گەڕان بەدوای کڕیاردا',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'لابردنی کڕیار',
     'return'                            => 'گەڕانەوە',
     'rewards'                           => 'خاڵەکانی پاداشت',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'پاداشتەکان',
     'rewards_remaining_balance'         => 'بەهای پاداشتی خاڵە ماووەکان بریتییە لە ',
     'sale'                              => 'فرۆشتن',

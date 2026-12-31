@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Montante º',
     'add_payment'                       => 'Pagar',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Desconto',
     'customer_email'                    => 'e-mail',
     'customer_location'                 => 'Localização',
-    'customer_mailchimp_status'         => 'Status Mailchimp',
     'customer_optional'                 => '(Obrigatório para pagamentos vencidos)',
     'customer_required'                 => '(Requerido)',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Produto',
     'giftcard'                          => 'Cupom',
     'giftcard_balance'                  => 'Balanço de Cartões presente',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Número cartão presente',
     'group_by_category'                 => 'Agrupar por Categoria',
     'group_by_type'                     => 'Agrupar por Tipo',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Produto',
     'item_number'                       => 'Item nº',
     'item_out_of_stock'                 => 'Item sem estoque.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Remover Cliente',
     'return'                            => 'Devolução',
     'rewards'                           => 'Pontos de recompensa',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Recompensa',
     'rewards_remaining_balance'         => 'O valor restante dos pontos de recompensa é ',
     'sale'                              => 'Venda',

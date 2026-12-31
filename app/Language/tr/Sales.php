@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Hesap Numarası',
     'add_payment'                       => 'Ödeme Ekle',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'İskonto',
     'customer_email'                    => 'E-Posta',
     'customer_location'                 => 'Konum',
-    'customer_mailchimp_status'         => 'MailChimp durumu',
     'customer_optional'                 => '(Geciken Ödemeler İçin Gerekli)',
     'customer_required'                 => '(Gerekli)',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Ürün yada Fiş Bul/Oku',
     'giftcard'                          => 'Hediye Çeki',
     'giftcard_balance'                  => 'Hediye Çeki Bakiyesi',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Hediye Çeki No',
     'group_by_category'                 => 'Kategoriye göre gurupla',
     'group_by_type'                     => 'Tipe göre gurupla',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Ürün Adı',
     'item_number'                       => 'Ürün No',
     'item_out_of_stock'                 => 'Ürün stokta yok.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Müşteriyi Kaldır',
     'return'                            => 'İade',
     'rewards'                           => 'Ödül Puanları',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Ödüller',
     'rewards_remaining_balance'         => 'Ödül Puanı kalan değeri ',
     'sale'                              => 'Satış',

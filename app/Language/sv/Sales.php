@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Konto #',
     'add_payment'                       => 'Lägg till betalning',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Rabatt',
     'customer_email'                    => 'E-mail',
     'customer_location'                 => 'Plats',
-    'customer_mailchimp_status'         => '',
     'customer_optional'                 => '(Krävs för förfallna betalningar)',
     'customer_required'                 => '(Nödvändig)',
     'customer_total'                    => 'Totalt',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Hitta eller skanna artikel eller kvitto',
     'giftcard'                          => 'Presentkort',
     'giftcard_balance'                  => 'Presentkortsbalans',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Presentkortsnummer',
     'group_by_category'                 => 'Gruppera per kategori',
     'group_by_type'                     => 'Gruppera per typ',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Namn på artikel',
     'item_number'                       => 'Artikel #',
     'item_out_of_stock'                 => 'Artikel är slut på lager.',
+    'item_total'                        => '',
     'key_browser'                       => 'Hjälpfulla genvägar',
     'key_cancel'                        => 'Avbryter nuvarande Kvot/Faktura/Försäljning',
     'key_customer_search'               => 'Kundsökning',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Ta bort kund',
     'return'                            => 'Retur',
     'rewards'                           => 'Belöningspoäng',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Belöning',
     'rewards_remaining_balance'         => 'Beloppets återstående värde är ',
     'sale'                              => 'Försäljning',

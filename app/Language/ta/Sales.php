@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'கணக்கு #',
     'add_payment'                       => 'கட்டணத்தைச் சேர்க்கவும்',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'தள்ளுபடி',
     'customer_email'                    => 'மின்னஞ்சல்',
     'customer_location'                 => 'இடம்',
-    'customer_mailchimp_status'         => 'மெயில்சிம்ப் நிலை',
     'customer_optional'                 => '(நிலுவை தொகை வைக்க அவசியம்)',
     'customer_required'                 => '(தேவை)',
     'customer_total'                    => 'மொத்தம்',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'தேடு அல்லது பொருளை வருடு அல்லது ரசீது',
     'giftcard'                          => 'பரிசு அட்டை',
     'giftcard_balance'                  => 'பரிசு அட்டை இருப்பு',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'பரிசு அட்டை எண்',
     'group_by_category'                 => 'வகை வாரியாக',
     'group_by_type'                     => 'வகை வாரியாக',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'பொருளின் பெயர்',
     'item_number'                       => 'பொருள் #',
     'item_out_of_stock'                 => 'பொருள் கையிருப்பில் இல்லை.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'வாடிக்கையாளரை அகற்று',
     'return'                            => '',
     'rewards'                           => 'வெகுமதி புள்ளிகள்',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'வெகுமதிகள்',
     'rewards_remaining_balance'         => 'வெகுமதி புள்ளிகள் மீதமுள்ள மதிப்பு ',
     'sale'                              => 'விற்பனை',

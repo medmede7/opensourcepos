@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Bestandsänderung.',
     'allow_alt_description'              => 'Alternative Beschreibung zulassen',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Nichts',
     'none_selected'                      => 'Sie haben keine Artikel zum Ändern gewählt',
     'nonstock'                           => 'Nicht lagernd',
+    'not_authorized'                      => '',
     'number_information'                 => 'Artikelnummer',
     'number_required'                    => 'Barcode ist ein Pflichtfeld.',
     'one_or_multiple'                    => 'Artikel',

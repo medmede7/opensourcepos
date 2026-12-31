@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Akun #',
     'add_payment'                       => 'Terima',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Diskon',
     'customer_email'                    => '',
     'customer_location'                 => 'Lokasi',
-    'customer_mailchimp_status'         => 'Status MailChimp',
     'customer_optional'                 => '(Diperlukan untuk Pembayaran Jatuh Tempo)',
     'customer_required'                 => '(Dibutuhkan)',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Temukan atau pindai Item atau Faktur',
     'giftcard'                          => 'Kartu Hadiah',
     'giftcard_balance'                  => 'Nilai Kupon Bonus',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Nomor Kartu Hadiah',
     'group_by_category'                 => 'Dikelompokkan berdasarkan Kategori',
     'group_by_type'                     => 'Dikelompokkan berdasarkan Jenis',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Nama Barang',
     'item_number'                       => 'Barang #',
     'item_out_of_stock'                 => 'Barang habis.',
+    'item_total'                        => '',
     'key_browser'                       => 'Pintasan bermanfaat',
     'key_cancel'                        => 'Membatalkan Penawaran/Faktur/Penjualan saat ini',
     'key_customer_search'               => 'Pencarian Pelanggan',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Hapus Pelanggan',
     'return'                            => 'Retur',
     'rewards'                           => 'Poin Penghargaan',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Hadiah',
     'rewards_remaining_balance'         => 'Poin hadiah yang tersisa adalah ',
     'sale'                              => 'Penjualan',

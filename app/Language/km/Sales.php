@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'លេខគណនី',
     'add_payment'                       => 'បញ្ជូលរបៀបបង់ប្រាក់',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'បញ្ចុះតម្លៃ',
     'customer_email'                    => 'អ៊ីម៉ែល',
     'customer_location'                 => 'ទីតាំង',
-    'customer_mailchimp_status'         => '',
     'customer_optional'                 => '(ត្រូវការបញ្ចូល ប្រាក់ដែលត្រូវបង់)',
     'customer_required'                 => '(ត្រូវការ)',
     'customer_total'                    => 'សរុប',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => "ស្វែងរក ឬ\u{200b}ស្កេនទំនិញ ឬ វិក័យបត្រ",
     'giftcard'                          => 'កាតអំណោយ',
     'giftcard_balance'                  => 'សមតុល្យលើកាតអំណោយ',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'លេខកាតអំណោយ',
     'group_by_category'                 => '',
     'group_by_type'                     => '',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => '',
     'item_number'                       => '',
     'item_out_of_stock'                 => '',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => '',
     'return'                            => '',
     'rewards'                           => '',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'រង្វាន់',
     'rewards_remaining_balance'         => 'ពន្ទុកសំរាប់ដូរយករង្វាន់នៅសល់ ',
     'sale'                              => '',

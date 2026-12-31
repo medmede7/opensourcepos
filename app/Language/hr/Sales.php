@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Dodaj plaćanje',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Popust',
     'customer_email'                    => 'e-mail kupca',
     'customer_location'                 => 'Mjesto kupca',
-    'customer_mailchimp_status'         => '',
     'customer_optional'                 => '',
     'customer_required'                 => '',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Pronađi/Skaniraj artikal ili račun',
     'giftcard'                          => 'Poklon bon',
     'giftcard_balance'                  => 'Saldo poklon bona',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Poklon bon br.',
     'group_by_category'                 => '',
     'group_by_type'                     => '',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Naziv artikla',
     'item_number'                       => 'UPC/EAN/ISBN',
     'item_out_of_stock'                 => 'Stavka je rasprodana',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Ukloni kupca',
     'return'                            => 'Povrat',
     'rewards'                           => '',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => '',
     'rewards_remaining_balance'         => '',
     'sale'                              => 'Prodaja',

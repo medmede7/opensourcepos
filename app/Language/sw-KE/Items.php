@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Hisa ya kuongeza au kutoa.',
     'allow_alt_description'              => 'Ruhusu Maelezo Mbadala',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Hakuna',
     'none_selected'                      => 'Hujachagua Bidhaa yoyote kuhariri',
     'nonstock'                           => 'Isiyo na Akiba',
+    'not_authorized'                      => '',
     'number_information'                 => 'Namba ya Bidhaa',
     'number_required'                    => 'Msimbo wa Mstari ni kiashiria kinachohitajika.',
     'one_or_multiple'                    => 'bidhaa',

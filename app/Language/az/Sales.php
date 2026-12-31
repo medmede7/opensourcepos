@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Hesab #',
     'add_payment'                       => 'Ödəniş Əlavə Et',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Endirim',
     'customer_email'                    => 'E-poçt',
     'customer_location'                 => 'Yer',
-    'customer_mailchimp_status'         => 'Mailchimp Statusu',
     'customer_optional'                 => '(Borclu Ödənişlər üçün tələb olunur)',
     'customer_required'                 => '(Vacib)',
     'customer_total'                    => 'Cəmi',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Malı və ya Çeki Tap və ya Skan Et',
     'giftcard'                          => 'Hədiyyə Kartı',
     'giftcard_balance'                  => 'Hədiyyə Kartı Balansı',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Hədiyyə Kartının Nömrəsi',
     'group_by_category'                 => 'Kateqoriyaya görə Qrupla',
     'group_by_type'                     => 'Növə görə Qrupla',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Malın Adı',
     'item_number'                       => 'Mal #',
     'item_out_of_stock'                 => 'Mal anbarda yoxdur.',
+    'item_total'                        => '',
     'key_browser'                       => 'Faydalı Qısayollar',
     'key_cancel'                        => 'Cari Təklifi/Qaiməni/Satışı ləğv edir',
     'key_customer_search'               => 'Müştəri Axtarışı',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Müştərini Sil',
     'return'                            => 'Geri Qaytar',
     'rewards'                           => 'Mükafat Balları',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Mükafatlar',
     'rewards_remaining_balance'         => 'Mükafat Ballarının qalan dəyəri ',
     'sale'                              => 'Satış',

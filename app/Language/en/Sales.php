@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Account #',
     'add_payment'                       => 'Add Payment',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Discount',
     'customer_email'                    => 'Email',
     'customer_location'                 => 'Location',
-    'customer_mailchimp_status'         => 'MailChimp Status',
     'customer_optional'                 => '(Required for Due Payments)',
     'customer_required'                 => '(Required)',
     'customer_total'                    => 'Total',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Find or Scan Item or Receipt',
     'giftcard'                          => 'Gift Card',
     'giftcard_balance'                  => 'Gift Card Balance',
+    'giftcard_credit_exceeds_return'    => 'Gift card credit cannot exceed the return total.',
     'giftcard_number'                   => 'Gift Card Number',
     'group_by_category'                 => 'Group by Category',
     'group_by_type'                     => 'Group by Type',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Item Name',
     'item_number'                       => 'Item #',
     'item_out_of_stock'                 => 'Item is out of stock.',
+    'item_total'                        => 'Item Total',
     'key_browser'                       => 'Helpful Shortcuts',
     'key_cancel'                        => 'Cancels Current Quote/Invoice/Sale',
     'key_customer_search'               => 'Customer Search',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Remove Customer',
     'return'                            => 'Return',
     'rewards'                           => 'Reward Points',
+    'rewards_no_amount_due'             => 'There is no amount due to pay with reward points.',
     'rewards_package'                   => 'Rewards',
     'rewards_remaining_balance'         => 'Reward Points remaining value is ',
     'sale'                              => 'Sale',

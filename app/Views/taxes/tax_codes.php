@@ -29,7 +29,7 @@
 <script type="text/javascript">
     // Validation and Submit Handling
     $(document).ready(function() {
-        let tax_code_count = <?= sizeof($tax_codes) ?>;
+        let tax_code_count = <?= count($tax_codes) ?>;
         if (tax_code_count == 0) {
             tax_code_count = 1;
         }
@@ -115,7 +115,7 @@
 
         <?php
         $i = 0;
-        foreach ($tax_codes as $tax_code => $tax_code_data) {
+        foreach ($tax_codes as $tax_code_data) {
         ?>
             $('<?= '#tax_code_' . ++$i ?>').rules("add", {
                 requireTaxCode: true,

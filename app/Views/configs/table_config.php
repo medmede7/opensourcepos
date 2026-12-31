@@ -56,7 +56,7 @@
 
         $("#dinner_table_enable").change(enable_disable_dinner_table_enable);
 
-        let table_count = <?= sizeof($dinner_tables) ?>;
+        let table_count = <?= count($dinner_tables) ?>;
 
         const hide_show_remove = function() {
             if ($("input[name*='dinner_tables']:enabled").length > 1) {
@@ -130,7 +130,7 @@
                 <?php
                 $i = 0;
 
-                foreach ($dinner_tables as $dinner_table => $table) {
+                foreach ($dinner_tables as $table) {
                 ?>
                     <?= 'dinner_table_' . ++$i ?>: {
                         required: true,
@@ -144,7 +144,7 @@
                 <?php
                 $i = 0;
 
-                foreach ($dinner_tables as $dinner_table => $table) {
+                foreach ($dinner_tables as $table) {
                 ?>
                     <?= 'dinner_table_' . ++$i ?>: "<?= lang('Config.dinner_table_required') ?>",
                 <?php } ?>

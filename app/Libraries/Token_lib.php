@@ -4,8 +4,8 @@ namespace App\Libraries;
 
 use App\Models\Tokens\Token;
 use Config\OSPOS;
-use IntlDateFormatter;
 use DateTime;
+use IntlDateFormatter;
 
 /**
  * Token library
@@ -14,6 +14,9 @@ use DateTime;
  */
 class Token_lib
 {
+    /**
+     * @var array<string, string>
+     */
     private array $strftimeToIntlPatternMap = [
         '%a' => 'EEE',
         '%A' => 'EEEE',
@@ -50,10 +53,13 @@ class Token_lib
         '%w' => 'c',
     ];
 
+    /**
+     * @var string[]
+     */
     private array $validStrftimeFormats = [
         'a', 'A', 'b', 'B', 'c', 'd', 'D', 'e', 'F', 'g', 'G',
         'h', 'H', 'I', 'j', 'm', 'M', 'n', 'p', 'P', 'r', 'R',
-        'S', 't', 'T', 'u', 'U', 'V', 'w', 'W', 'x', 'X', 'y', 'Y', 'z', 'Z'
+        'S', 't', 'T', 'u', 'U', 'V', 'w', 'W', 'x', 'X', 'y', 'Y', 'z', 'Z',
     ];
 
     /**
@@ -67,7 +73,7 @@ class Token_lib
 
         $token_tree = $this->scan($tokened_text);
 
-        if (empty($token_tree)) {
+        if ($token_tree === []) {
             return $tokened_text;
         }
 
@@ -93,7 +99,7 @@ class Token_lib
 
         return preg_replace_callback(
             '/%([a-zA-Z%])/',
-            function ($match) use ($formatter, $dateTime) {
+            function (array $match) use ($formatter, $dateTime): string {
                 $formatChar = $match[1];
 
                 if ($formatChar === '%') {
@@ -166,19 +172,18 @@ class Token_lib
         return $token_tree;
     }
 
-    public function parse_barcode(?string &$quantity, ?string &$price, ?string &$item_id_or_number_or_item_kit_or_receipt): void
+    public function parse_barcode(?string &$quantity, ?string &$price, ?string &$itemIdOrNumberOrItemKitOrReceipt): void
     {
         $config = config(OSPOS::class)->settings;
-        $barcode_formats = json_decode($config['barcode_formats']);
-        $barcode_tokens = Token::get_barcode_tokens();
+        $barcodeFormats = json_decode($config['barcode_formats']);
+        $barcodeTokens = Token::get_barcode_tokens();
 
-        if (!empty($barcode_formats)) {
-            foreach ($barcode_formats as $barcode_format) {
-                $parsed_results = $this->parse($item_id_or_number_or_item_kit_or_receipt, $barcode_format, $barcode_tokens);
-                $quantity = (isset($parsed_results['W'])) ? (int) $parsed_results['W'] / 1000 : 1;
-                $item_id_or_number_or_item_kit_or_receipt = (isset($parsed_results['I'])) ?
-                    $parsed_results['I'] : $item_id_or_number_or_item_kit_or_receipt;
-                $price = (isset($parsed_results['P'])) ? (float) $parsed_results['P'] : null;
+        if (!empty($barcodeFormats)) {
+            foreach ($barcodeFormats as $barcodeFormat) {
+                $parsedResults = $this->parse($itemIdOrNumberOrItemKitOrReceipt, $barcodeFormat, $barcodeTokens);
+                $quantity = (isset($parsedResults['W'])) ? (int) $parsedResults['W'] / 1000 : 1;
+                $itemIdOrNumberOrItemKitOrReceipt = $parsedResults['I'] ?? $itemIdOrNumberOrItemKitOrReceipt;
+                $price = (isset($parsedResults['P'])) ? (float) $parsedResults['P'] : null;
             }
         } else {
             $quantity = 1;
@@ -196,16 +201,16 @@ class Token_lib
                     $found_tokens[] = $token;
                     $keys = array_keys($token_length);
                     $length = array_shift($keys);
-                    $pattern = str_replace(array_shift($token_length), "({$token->get_value()}{" . $length . "})", $pattern);
+                    $pattern = str_replace(array_shift($token_length), "({$token->get_value()}{" . $length . '})', $pattern);
                 }
             }
         }
 
         $results = [];
 
-        if (preg_match("/$pattern/", $string, $matches)) {
+        if (preg_match("/{$pattern}/", $string, $matches)) {
             foreach ($found_tokens as $token) {
-                $index = array_search($token, $found_tokens);
+                $index = array_search($token, $found_tokens, true);
                 $match = $matches[$index + 1];
                 $results[$token->token_id()] = $match;
             }
@@ -230,7 +235,7 @@ class Token_lib
         }
     }
 
-    private function resolve_token($token_code, array $tokens = [], bool $save = true): string
+    private function resolve_token(int|string $token_code, array $tokens = [], bool $save = true): string
     {
         foreach (array_merge($tokens, Token::get_tokens()) as $token) {
             if ($token->token_id() == $token_code) {

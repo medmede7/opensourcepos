@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Inventory to add or subtract.',
     'allow_alt_description'              => 'Allow Alternate Description',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'None',
     'none_selected'                      => 'You have not selected any Item(s) to edit',
     'nonstock'                           => 'Non-stocked',
+    'not_authorized'                     => 'This action is not authorized.',
     'number_information'                 => 'Item Number',
     'number_required'                    => 'Barcode is a required field.',
     'one_or_multiple'                    => 'item(s)',

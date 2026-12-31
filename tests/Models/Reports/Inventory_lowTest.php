@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Models\Reports;
 
 use App\Models\Reports\Inventory_low;
@@ -12,7 +14,7 @@ use Tests\Support\FailedQueryConnectionTrait;
  * empty result (not throw "Call to member function ... on false") when the
  * query fails.
  */
-class Inventory_lowTest extends CIUnitTestCase
+final class Inventory_lowTest extends CIUnitTestCase
 {
     use DatabaseTestTrait;
     use FailedQueryConnectionTrait;
@@ -20,7 +22,7 @@ class Inventory_lowTest extends CIUnitTestCase
     protected $migrate     = true;
     protected $migrateOnce = true;
     protected $refresh     = false;
-    protected $namespace   = null;
+    protected $namespace   = 'App';
 
     /**
      * Inventory_low::getData() must return an empty array, not throw, when the query fails.

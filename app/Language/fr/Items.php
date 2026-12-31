@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Inventaire à ajouter ou soustraire.',
     'allow_alt_description'              => 'Autoriser description alternative',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Aucun',
     'none_selected'                      => 'Vous n\'avez sélectionné aucun article à modifier',
     'nonstock'                           => 'Non-inventorié',
+    'not_authorized'                      => '',
     'number_information'                 => 'Numéro d\'article',
     'number_required'                    => 'Code à barres est un champ requis.',
     'one_or_multiple'                    => 'article(s)',

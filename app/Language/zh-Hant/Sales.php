@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '帳戶 #',
     'add_payment'                       => '新增付款',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => '折扣',
     'customer_email'                    => '客戶電郵地址',
     'customer_location'                 => '客戶所在地',
-    'customer_mailchimp_status'         => 'MailChimp電子報行銷狀態',
     'customer_optional'                 => '(到期付款需要)',
     'customer_required'                 => '(必需)',
     'customer_total'                    => '總數',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => '查找/掃描產品或收貨單',
     'giftcard'                          => '禮金券',
     'giftcard_balance'                  => '䄠金劵餘額',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => '禮金券編號',
     'group_by_category'                 => '以類別分類',
     'group_by_type'                     => '以類型分類',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => '產品名稱',
     'item_number'                       => '產品 #',
     'item_out_of_stock'                 => '產品缺貨.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '取消目前詢價/收據/銷售',
     'key_customer_search'               => '搜尋顧客',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => '移除客戶',
     'return'                            => '退貨',
     'rewards'                           => '積分',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => '獎賞',
     'rewards_remaining_balance'         => '剩餘獎賞積分 ',
     'sale'                              => '銷售',

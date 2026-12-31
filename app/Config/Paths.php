@@ -3,8 +3,6 @@
 namespace Config;
 
 /**
- * Paths
- *
  * Holds the paths that are used by the system to
  * locate the main directories, app, system, etc.
  *
@@ -87,4 +85,13 @@ class Paths
      * value - the directory should not be publicly accessible.
      */
     public string $envDirectory = __DIR__ . '/../../';
+
+    public function __construct()
+    {
+        $envDir = getenv('OSPOS_ENV_DIR');
+
+        if ($envDir !== false && $envDir !== '') {
+            $this->envDirectory = rtrim($envDir, '/') . '/';
+        }
+    }
 }

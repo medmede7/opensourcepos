@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '# Compte',
     'add_payment'                       => 'Ajout Paiement',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Rabais',
     'customer_email'                    => '',
     'customer_location'                 => 'Localisation du client',
-    'customer_mailchimp_status'         => 'Statut de MailChimp',
     'customer_optional'                 => '(Requis pour paiement)',
     'customer_required'                 => '(Champs obligatoires)',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Trouver/Scanner Article OU Reçu',
     'giftcard'                          => 'Carte Cadeau',
     'giftcard_balance'                  => 'Solde de la Carte-Cadeau',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Numéro de Carte cadeau',
     'group_by_category'                 => 'Grouper par catégorie',
     'group_by_type'                     => 'Regrouper par type',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Nom',
     'item_number'                       => '# Article',
     'item_out_of_stock'                 => 'Stock épuisé.',
+    'item_total'                        => '',
     'key_browser'                       => 'Raccourcis utiles',
     'key_cancel'                        => 'Annule l\'Offre/Facture/Vente en cours',
     'key_customer_search'               => 'Recherche de client',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Enlever Client',
     'return'                            => 'Reprise',
     'rewards'                           => 'Points de fidélité',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Récompenses',
     'rewards_remaining_balance'         => 'Vos points fidélité restants ',
     'sale'                              => 'Vente',

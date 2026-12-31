@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Номер рахунку',
     'add_payment'                       => 'Додати платіж',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Знижка',
     'customer_email'                    => 'Електронна пошта клієнта',
     'customer_location'                 => 'Місцезнаходження клієнта',
-    'customer_mailchimp_status'         => 'Статус клієнта mailchimp',
     'customer_optional'                 => '(Потрібно для належних платежів)',
     'customer_required'                 => '(Обов\'язково)',
     'customer_total'                    => 'Всього',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Знайти/Сканувати товар або квитанцію',
     'giftcard'                          => 'Подарункова карта',
     'giftcard_balance'                  => 'Баланс подарункової картки',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Номер подарункової карти',
     'group_by_category'                 => 'Група за категорією',
     'group_by_type'                     => 'Група за типом',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Назва товару',
     'item_number'                       => 'Номер товару',
     'item_out_of_stock'                 => 'Товар відсутній на складі.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Видалити клієнта',
     'return'                            => 'Повернути',
     'rewards'                           => 'Бонусні бали',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Винагороди',
     'rewards_remaining_balance'         => 'Залишкова цінність бонусних балів становить ',
     'sale'                              => 'Продаж',

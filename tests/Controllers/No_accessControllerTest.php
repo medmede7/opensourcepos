@@ -1,15 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Controllers;
 
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
+use Config\OSPOS;
 use Tests\Support\DatabaseBootstrapTrait;
 use Tests\Support\EmployeeFixtureTrait;
-use Config\OSPOS;
 
-class No_accessControllerTest extends CIUnitTestCase
+final class No_accessControllerTest extends CIUnitTestCase
 {
     use DatabaseTestTrait;
     use DatabaseBootstrapTrait;
@@ -20,7 +22,7 @@ class No_accessControllerTest extends CIUnitTestCase
     protected $migrateOnce = true;
     protected $seedOnce    = true;
     protected $refresh     = false;
-    protected $namespace   = null;
+    protected $namespace   = 'App';
 
     protected function setUp(): void
     {
@@ -49,7 +51,7 @@ class No_accessControllerTest extends CIUnitTestCase
         $this->assertStringContainsString('href="' . base_url('office') . '"', $response->getBody());
     }
 
-    public function testGetIndex_OmitsOfficeLinkWithoutOfficeGrant(): void
+    public function testGetIndex_ShowsOfficeModuleLinksWithoutOfficeGrant(): void
     {
         $personId = $this->createEmployee(
             grants: [
@@ -63,6 +65,7 @@ class No_accessControllerTest extends CIUnitTestCase
         $response = $this->get('/no_access/sales/sales');
 
         $response->assertStatus(200);
+        $this->assertStringContainsString('href="' . base_url('config') . '"', $response->getBody());
         $this->assertStringNotContainsString('href="' . base_url('office') . '"', $response->getBody());
     }
 }

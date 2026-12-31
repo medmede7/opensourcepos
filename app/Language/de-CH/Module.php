@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'admin_cashups'              => '',
     'admin_cashups_desc'         => '',
@@ -27,11 +29,12 @@ return [
     'items'                      => 'Artikel',
     'items_desc'                 => 'Hinzufügen, Ändern, Löschen und Suchen',
     'messages'                   => '',
-    'messages_desc'              => 'Send Messages to Customers, Suppliers, Employees et al.',
+    'messages_desc'              => '',
     'migrate'                    => '',
     'migrate_desc'               => '',
     'office'                     => '',
     'office_desc'                => '',
+    'plugins'                    => 'Plugins',
     'receivings'                 => 'Eingänge',
     'receivings_desc'            => 'Hinzufügen, Ändern, Löschen und Suchen',
     'reports'                    => 'Berichte',

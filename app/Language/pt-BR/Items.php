@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Inventário para adicionar/subtrair.',
     'allow_alt_description'              => 'Permitir atualizar descrição',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Nenhum',
     'none_selected'                      => 'Não selecionou nenhum produto para editar',
     'nonstock'                           => 'Sem estoque',
+    'not_authorized'                      => '',
     'number_information'                 => 'Item Número',
     'number_required'                    => 'Cod. Barra é um campo obrigatório.',
     'one_or_multiple'                    => '',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Lager att lägga till eller ta bort.',
     'allow_alt_description'              => 'Tillåt alternativ beskrivning',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'inga',
     'none_selected'                      => 'Du har inte valt några artiklar att redigera',
     'nonstock'                           => 'Icke-lager',
+    'not_authorized'                      => '',
     'number_information'                 => 'Artikelnummer',
     'number_required'                    => 'Streckkod är ett obligatoriskt fält.',
     'one_or_multiple'                    => 'Artikel',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Fiz. hozzáad.',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => '',
     'customer_email'                    => 'Vevő e-mail',
     'customer_location'                 => 'Vevő hely',
-    'customer_mailchimp_status'         => '',
     'customer_optional'                 => '',
     'customer_required'                 => '',
     'customer_total'                    => '',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Termék keresése',
     'giftcard'                          => 'Ajándék utalvány',
     'giftcard_balance'                  => 'Ajándék utalvány egyenleg',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Ajándék utalvány sorszáma',
     'group_by_category'                 => '',
     'group_by_type'                     => '',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Termék neve',
     'item_number'                       => 'Termék #',
     'item_out_of_stock'                 => 'Termék kifogyott',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Vásárló eltávolítása',
     'return'                            => 'Visszavétel',
     'rewards'                           => '',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => '',
     'rewards_remaining_balance'         => '',
     'sale'                              => 'Eladás',

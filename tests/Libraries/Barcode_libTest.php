@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Libraries;
 
 use App\Libraries\Barcode_lib;
 use CodeIgniter\Test\CIUnitTestCase;
 
-class Barcode_libTest extends CIUnitTestCase
+final class Barcode_libTest extends CIUnitTestCase
 {
     private Barcode_lib $barcodeLib;
 
@@ -16,6 +18,9 @@ class Barcode_libTest extends CIUnitTestCase
         $this->barcodeLib = new Barcode_lib();
     }
 
+    /**
+     * @return array<string, never[]|int|string>
+     */
     private function baseBarcodeConfig(string $layout): array
     {
         return [

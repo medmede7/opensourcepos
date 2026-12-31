@@ -18,7 +18,7 @@ class Summary_taxes_test extends CIUnitTestCase
     protected $migrateOnce = true;
     protected $seedOnce = true;
     protected $refresh = false;
-    protected $namespace = null;
+    protected $namespace = 'App';
 
     private array $seededSaleIds = [];
     private array $seededItemIds = [];
@@ -93,7 +93,7 @@ class Summary_taxes_test extends CIUnitTestCase
         $db = \Config\Database::connect();
         $prefix = $db->DBPrefix;
 
-        if (!empty($this->seededSaleIds)) {
+        if ($this->seededSaleIds !== []) {
             $db->table($prefix . 'sales_items_taxes')
                 ->whereIn('sale_id', $this->seededSaleIds)
                 ->delete();
@@ -105,7 +105,7 @@ class Summary_taxes_test extends CIUnitTestCase
                 ->delete();
         }
 
-        if (!empty($this->seededItemIds)) {
+        if ($this->seededItemIds !== []) {
             $db->table($prefix . 'items')
                 ->whereIn('item_id', $this->seededItemIds)
                 ->delete();
@@ -270,18 +270,21 @@ class Summary_taxes_test extends CIUnitTestCase
         $taxGroups = [];
         foreach ($data as $row) {
             $key = $row['name'] . '|' . $row['percent'];
-            $this->assertArrayNotHasKey($key, $taxGroups, "Each tax name+percent combination should appear only once in results");
+            $this->assertArrayNotHasKey($key, $taxGroups, 'Each tax name+percent combination should appear only once in results');
             $taxGroups[$key] = true;
         }
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getTestInputs(): array
     {
         return [
             'start_date' => date('Y-m-d', strtotime('-1 day')),
             'end_date' => date('Y-m-d', strtotime('+1 day')),
             'sale_type' => 'complete',
-            'location_id' => 'all'
+            'location_id' => 'all',
         ];
     }
 }

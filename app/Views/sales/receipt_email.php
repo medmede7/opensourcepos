@@ -55,7 +55,7 @@
             <th style="width: 20%; text-align: right;"><?= lang('Sales.total') ?></th>
         </tr>
         <?php
-        foreach ($cart as $line => $item) {
+        foreach ($cart as $item) {
             if ($item['print_option'] == PRINT_YES) {
         ?>
                 <tr>
@@ -104,7 +104,7 @@
                 <td colspan="3" style="text-align: right; border-top: 2px solid #000000;"><?= lang('Sales.sub_total') ?></td>
                 <td style="text-align: right; border-top: 2px solid #000000;"><?= to_currency($subtotal) ?></td>
             </tr>
-            <?php foreach ($taxes as $tax_group_index => $tax) { ?>
+            <?php foreach ($taxes as $tax) { ?>
                 <tr>
                     <td colspan="3" style="text-align: right;"><?= (float)$tax['tax_rate'] . '% ' . esc($tax['tax_group']) ?>:</td>
                     <td style="text-align: right;"><?= to_currency_tax($tax['sale_tax_amount']) ?></td>
@@ -116,7 +116,7 @@
 
         <tr></tr>
 
-        <?php $border = (!$config['receipt_show_taxes'] && !($config['receipt_show_total_discount'] && $discount > 0)) ?>
+        <?php $border = (!$config['receipt_show_taxes'] && (!$config['receipt_show_total_discount'] || !($discount > 0))) ?>
         <tr>
             <td colspan="3" style="text-align: right;<?= $border ? ' border-top: 2px solid black;' : '' ?>"><?= lang('Sales.total') ?></td>
             <td style="text-align: right;<?= $border ? ' border-top: 2px solid black;' : '' ?>"><?= to_currency($total) ?></td>
@@ -125,7 +125,7 @@
         <?php
         $only_sale_check = false;
         $show_giftcard_remainder = false;
-        foreach ($payments as $payment_id => $payment) {
+        foreach ($payments as $payment) {
             $only_sale_check |= $payment['payment_type'] == lang('Sales.check');
             $splitpayment = explode(':', $payment['payment_type']);
             $show_giftcard_remainder |= $splitpayment[0] == lang('Sales.giftcard');

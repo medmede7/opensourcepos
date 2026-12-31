@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
@@ -45,9 +47,6 @@ class Email extends BaseConfig
      */
     public string $SMTPPass = 'pass';
 
-    /**
-     * SMTP Port
-     */
     public int $SMTPPort = 25;
 
     /**

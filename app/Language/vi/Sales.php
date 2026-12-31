@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Tài khoản #',
     'add_payment'                       => 'Thêm thanh toán',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Giảm giá',
     'customer_email'                    => 'Thư điện tử',
     'customer_location'                 => 'Vị trí',
-    'customer_mailchimp_status'         => 'Trạng thái tài khoản Mailchimp',
     'customer_optional'                 => '(Tùy chọn)',
     'customer_required'                 => '(Bắt buộc)',
     'customer_total'                    => 'Tổng cộng',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Tìm hay quét Hàng hóa hay Biên lai',
     'giftcard'                          => 'Thẻ quà tặng',
     'giftcard_balance'                  => 'Số thẻ quà tặng còn lại',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Số Thẻ quà tặng',
     'group_by_category'                 => 'Gộp theo Danh mục',
     'group_by_type'                     => 'Gộp theo kiểu',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Tên Hàng hóa',
     'item_number'                       => 'Hàng hóa #',
     'item_out_of_stock'                 => 'Hết hàng trong kho.',
+    'item_total'                        => '',
     'key_browser'                       => 'Phím tắt hữu ích',
     'key_cancel'                        => 'Hủy báo giá/hóa đơn/bán hàng hiện tại',
     'key_customer_search'               => 'Tìm khách hàng',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Xóa bỏ khách hàng',
     'return'                            => 'Trả hàng',
     'rewards'                           => 'Điểm thưởng',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Điểm thưởng',
     'rewards_remaining_balance'         => 'Giá trị còn lại của điểm thưởng là ',
     'sale'                              => 'Bán hàng',

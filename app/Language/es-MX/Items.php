@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Inventario a agregar o disminuir.',
     'allow_alt_description'              => 'Permitir Descripción Alternativa',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Ninguno',
     'none_selected'                      => 'Debe elegir algún articulo para poder modificarlo',
     'nonstock'                           => 'No inventariable',
+    'not_authorized'                      => '',
     'number_information'                 => 'Número de artículo/producto',
     'number_required'                    => 'El código de barras es obligatorio.',
     'one_or_multiple'                    => 'Articulos',

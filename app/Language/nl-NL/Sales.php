@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Betaling toevoegen',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Korting',
     'customer_email'                    => 'E-mail',
     'customer_location'                 => 'Locatie',
-    'customer_mailchimp_status'         => '',
     'customer_optional'                 => '(Vereist voor te betalen betalingen)',
     'customer_required'                 => '(Vereist)',
     'customer_total'                    => 'Totaal',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Artikel of kassabon vinden of scannen',
     'giftcard'                          => 'Cadeaubon',
     'giftcard_balance'                  => 'Cadeaubon saldo',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Cadeaubonnummer',
     'group_by_category'                 => 'Groeperen op categorie',
     'group_by_type'                     => 'Groeperen op soort',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Artikelnaam',
     'item_number'                       => 'Artikel #',
     'item_out_of_stock'                 => 'Artikel is niet voorradig.',
+    'item_total'                        => '',
     'key_browser'                       => 'Handige snelkoppelingen',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Klant verwijderen',
     'return'                            => 'Retourneren',
     'rewards'                           => 'Beloningspunten',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Beloningen',
     'rewards_remaining_balance'         => 'Resterende beloningspunten waarde is ',
     'sale'                              => 'Verkoop',

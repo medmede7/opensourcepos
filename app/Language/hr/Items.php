@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'add_minus'                          => 'Dodavanje/skidanje s inventure',
     'allow_alt_description'              => 'Dozvoli Alt opis',
@@ -76,6 +78,7 @@ return [
     'none'                               => 'Egysem',
     'none_selected'                      => 'Niste odabrali nijedan artikal za uređivanje',
     'nonstock'                           => '',
+    'not_authorized'                      => '',
     'number_information'                 => 'Redni broj',
     'number_required'                    => 'UPC/EAN/ISBN je potreban',
     'one_or_multiple'                    => 'Artikal(i)',

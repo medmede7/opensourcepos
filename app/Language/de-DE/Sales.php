@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Kundennummer',
     'add_payment'                       => 'Zahlung',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Rabatt',
     'customer_email'                    => 'Kunden eMail',
     'customer_location'                 => 'Kunden Stadt',
-    'customer_mailchimp_status'         => 'Mailchim Status',
     'customer_optional'                 => '(Benötigt für fällige Zahlungen)',
     'customer_required'                 => '(Benötigt)',
     'customer_total'                    => 'Gesamtbetrag',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Finde/Scanne Artikel oder Quittung',
     'giftcard'                          => 'Gutschein',
     'giftcard_balance'                  => 'Gutschein Restwert',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Gutschein Nummer',
     'group_by_category'                 => 'Gruppiere nach Kategorie',
     'group_by_type'                     => 'Gruppiere nach Typ',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Artikelname',
     'item_number'                       => 'Artikelnummer',
     'item_out_of_stock'                 => 'Artikel ist nicht auf Lager.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Entferne Kunde',
     'return'                            => 'Retoure',
     'rewards'                           => 'Prämienpunkte',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Prämie',
     'rewards_remaining_balance'         => 'Verbleibende Prämienpunkte ',
     'sale'                              => 'Verkauf',

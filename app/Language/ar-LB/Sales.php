@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'حساب',
     'add_payment'                       => 'إضافة دفع',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'الخصم',
     'customer_email'                    => 'البريد الإلكترونى',
     'customer_location'                 => 'المكان',
-    'customer_mailchimp_status'         => 'حالة بريد ميل تشيمب',
     'customer_optional'                 => '(مطلوب للدفعات المستحقة)',
     'customer_required'                 => '(اجباري)',
     'customer_total'                    => 'المجموع',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'بحث/مسح باركود المادة أو الايصال',
     'giftcard'                          => 'بطاقة هدية',
     'giftcard_balance'                  => 'رصيد بطاقة الهدية',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'رقم بطاقة الهدية',
     'group_by_category'                 => 'ترتيب حسب الفئة',
     'group_by_type'                     => 'ترتيب حسب النوع',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'اسم المادة',
     'item_number'                       => 'مادة رقم #',
     'item_out_of_stock'                 => 'لايوجد مخزون من المادة.',
+    'item_total'                        => '',
     'key_browser'                       => 'اختصارات مفيده',
     'key_cancel'                        => 'الغاء عملية البيع/فاتوره/عرض السعار',
     'key_customer_search'               => 'بحث عن عميل',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'حذف عميل',
     'return'                            => 'إسترجاع',
     'rewards'                           => 'نقاط المكافئة',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'فئة المكافئة',
     'rewards_remaining_balance'         => 'رصيد النقاط المتبقي هو ',
     'sale'                              => 'بيع',

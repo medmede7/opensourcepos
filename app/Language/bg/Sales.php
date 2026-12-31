@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'account_number'                    => 'Номер на акаунт',
     'add_payment'                       => 'Добавяне на плащане',
@@ -33,7 +35,6 @@ return [
     'customer_discount'                 => 'Намаление',
     'customer_email'                    => 'Електронна поща',
     'customer_location'                 => 'Местоположение',
-    'customer_mailchimp_status'         => 'Състояние на Mailchimp',
     'customer_optional'                 => '(Незадължително)',
     'customer_required'                 => '(Задължително)',
     'customer_total'                    => 'Обща сума',
@@ -64,6 +65,7 @@ return [
     'find_or_scan_item_or_receipt'      => 'Намерете или сканирайте елемент или разпис',
     'giftcard'                          => 'Gift Карта',
     'giftcard_balance'                  => 'Gift Card Баланс',
+    'giftcard_credit_exceeds_return'    => '',
     'giftcard_number'                   => 'Gift Card Номер',
     'group_by_category'                 => 'Групирайте по категория',
     'group_by_type'                     => 'Групиране по тип',
@@ -90,6 +92,7 @@ return [
     'item_name'                         => 'Име на предмета',
     'item_number'                       => 'Предмет #',
     'item_out_of_stock'                 => 'Елементът е изчерпан.',
+    'item_total'                        => '',
     'key_browser'                       => '',
     'key_cancel'                        => '',
     'key_customer_search'               => '',
@@ -159,6 +162,7 @@ return [
     'remove_customer'                   => 'Премахване на клиент',
     'return'                            => 'Връщане',
     'rewards'                           => 'Наградни точки',
+    'rewards_no_amount_due'             => '',
     'rewards_package'                   => 'Награди',
     'rewards_remaining_balance'         => 'Оставащата стойност на точките за награда е ',
     'sale'                              => 'Продажба',

@@ -54,7 +54,7 @@ if (isset($success)) {
                     <label class="control-label"><?= lang(ucfirst($controller_name) . '.stock_source') ?></label>
                 </li>
                 <li class="pull-left">
-                    <?= form_dropdown('stock_source', $stock_locations, $stock_source, ['onchange' => "$('#mode_form').submit();", 'class' => 'selectpicker show-menu-arrow', 'data-style' => 'btn-default btn-sm', 'data-width' => 'fit']) ?>
+                    <?= form_dropdown('stock_source', esc($stock_locations), $stock_source, ['onchange' => "$('#mode_form').submit();", 'class' => 'selectpicker show-menu-arrow', 'data-style' => 'btn-default btn-sm', 'data-width' => 'fit']) ?>
                 </li>
 
                 <?php if ($mode == 'requisition') { ?>
@@ -62,7 +62,7 @@ if (isset($success)) {
                         <label class="control-label"><?= lang(ucfirst($controller_name) . '.stock_destination') ?></label>
                     </li>
                     <li class="pull-left">
-                        <?= form_dropdown('stock_destination', $stock_locations, $stock_destination, ['onchange' => "$('#mode_form').submit();", 'class' => 'selectpicker show-menu-arrow', 'data-style' => 'btn-default btn-sm', 'data-width' => 'fit']) ?>
+                        <?= form_dropdown('stock_destination', esc($stock_locations), $stock_destination, ['onchange' => "$('#mode_form').submit();", 'class' => 'selectpicker show-menu-arrow', 'data-style' => 'btn-default btn-sm', 'data-width' => 'fit']) ?>
                     </li>
             <?php
                 }
@@ -79,7 +79,7 @@ if (isset($success)) {
         <ul>
             <li class="pull-left first_li">
                 <label for="item" class="control-label">
-                    <?php if ($mode == 'receive' or $mode == 'requisition') { ?>
+                    <?php if ($mode == 'receive' || $mode == 'requisition') { ?>
                         <?= lang(ucfirst($controller_name) . '.find_or_scan_item') ?>
                     <?php } else { ?>
                         <?= lang(ucfirst($controller_name) . '.find_or_scan_item_or_receipt') ?>
@@ -119,7 +119,7 @@ if (isset($success)) {
         </thead>
 
         <tbody id="cart_contents">
-            <?php if (count($cart) == 0) { ?>
+            <?php if (count($cart) === 0) { ?>
                 <tr>
                     <td colspan="9">
                         <div class="alert alert-dismissible alert-info"><?= lang('Sales.no_items_in_cart') ?></div>
@@ -203,20 +203,20 @@ if (isset($success)) {
                         </td>
                     </tr>
                     <tr>
-                        <?php if ($item['allow_alt_description'] == 1) {    // TODO: ===?
+                        <?php if ($item['allow_alt_description'] == 1) {
                         ?>
                             <td style="color: #2F4F4F;"><?= lang('Sales.description_abbrv') . ':' ?></td>
                         <?php } ?>
                         <td colspan="2" style="text-align: left;">
                             <?php
-                            if ($item['allow_alt_description'] == 1) {    // TODO: ===?
+                            if ($item['allow_alt_description'] == 1) {
                                 echo form_input([
                                     'name'  => 'description',
                                     'class' => 'form-control input-sm',
                                     'value' => $item['description']
                                 ]);
                                 } else {
-                                    if ($item['description'] != '') {    // TODO: !==?
+                                    if ($item['description'] != '') {
                                         echo esc($item['description']);
                                         echo form_hidden('description', $item['description']);
                                     } else {
@@ -345,7 +345,7 @@ if (isset($success)) {
 
                 <?php } else { ?>
 
-                    <?= form_open("$controller_name/complete", ['id' => 'finish_receiving_form', 'class' => 'form-horizontal']) ?>
+                    <?= form_open("$controller_name/complete", ['id' => 'finish_receiving_form', 'class' => 'form-horizontal', 'data-plugin-form' => 'true']) ?>
 
                     <div class="form-group form-group-sm">
                         <label id="comment_label" for="comment"><?= lang('Common.comments') ?></label>
