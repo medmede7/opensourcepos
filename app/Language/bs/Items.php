@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Zaliha za dodavanje ili oduzimanje.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Dozvoli Alt opis',
     'amount_entry'                       => 'Unos iznosa',
     'bulk_edit'                          => 'Skupno uređivanje',

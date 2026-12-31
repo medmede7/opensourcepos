@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'الكمية المطلوب خصمها أو اضافتها.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'السماح بوصف بديل',
     'amount_entry'                       => 'إدخال القيمة',
     'bulk_edit'                          => 'تحرير جماعى',

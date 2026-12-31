@@ -2223,4 +2223,81 @@ final class SalesControllerTest extends CIUnitTestCase
             config(OSPOS::class)->update_settings();
         }
     }
+
+    public function testPostAddItems_AcceptsMultipleItemsAndKeepsExistingCart(): void
+    {
+        $firstId = $this->createTestItem(HAS_NO_STOCK);
+        $secondId = $this->createTestItem(HAS_NO_STOCK);
+        $this->loginAs($this->createCashierEmployee());
+
+        $this->post('/sales/addItems', ['ids' => [(string) $firstId]])->assertStatus(200);
+        $response = $this->withSession($_SESSION)->post('/sales/addItems', ['ids' => [(string) $firstId, (string) $secondId]]);
+
+        $result = json_decode($response->getJSON(), true);
+        $this->assertTrue($result['success']);
+
+        $quantities = array_column($_SESSION['sales_cart'], 'quantity', 'item_id');
+        $this->assertCount(2, $quantities);
+        $this->assertEqualsWithDelta(2.0, (float) $quantities[$firstId], 0.001);
+        $this->assertEqualsWithDelta(1.0, (float) $quantities[$secondId], 0.001);
+    }
+
+    public function testPostAddItems_RejectsMissingIds(): void
+    {
+        $this->loginAs($this->createCashierEmployee());
+
+        $response = $this->post('/sales/addItems', ['ids' => ['abc', '']]);
+
+        $this->assertFalse(json_decode($response->getJSON(), true)['success']);
+        $this->assertEmpty($_SESSION['sales_cart'] ?? []);
+    }
+
+    public function testPostAddItems_RejectsDeletedItemAndAddsTheOthers(): void
+    {
+        $deletedId = $this->createTestItem(HAS_NO_STOCK);
+        $validId = $this->createTestItem(HAS_NO_STOCK);
+        Database::connect()->table('items')->where('item_id', $deletedId)->update(['deleted' => 1]);
+        $this->loginAs($this->createCashierEmployee());
+
+        $response = $this->post('/sales/addItems', ['ids' => [(string) $deletedId, (string) $validId]]);
+
+        $result = json_decode($response->getJSON(), true);
+        $this->assertFalse($result['success']);
+        $this->assertStringContainsString((string) $deletedId, (string) $result['message']);
+        $this->assertSame([$validId], array_map(intval(...), array_column($_SESSION['sales_cart'], 'item_id')));
+    }
+
+    public function testPostAddItems_RejectsItemWhenBarcodeMatchesItsId(): void
+    {
+        $barcodeItemId = $this->createTestItem(HAS_NO_STOCK);
+        $selectedId = $this->createTestItem(HAS_NO_STOCK);
+        Database::connect()->table('items')->where('item_id', $barcodeItemId)->update(['item_number' => (string) $selectedId]);
+        $this->loginAs($this->createCashierEmployee());
+
+        $this->post('/sales/addItems', ['ids' => [(string) $selectedId]]);
+
+        $this->assertNotContains($barcodeItemId, array_map(intval(...), array_column($_SESSION['sales_cart'] ?? [], 'item_id')));
+    }
+
+    public function testPostAddItems_AcceptsReturnModeWithNegativeQuantity(): void
+    {
+        $itemId = $this->createTestItem(HAS_NO_STOCK);
+        $this->loginAs($this->createCashierEmployee());
+
+        $this->withSession(array_merge($this->session, ['sales_mode' => 'return']))->post('/sales/addItems', ['ids' => [(string) $itemId]]);
+
+        $this->assertEqualsWithDelta(-1.0, (float) array_column($_SESSION['sales_cart'], 'quantity')[0], 0.001);
+    }
+
+    public function testPostAddItems_AcceptsOutOfStockItemWithWarning(): void
+    {
+        $itemId = $this->createTestItem();
+        $this->loginAs($this->createCashierEmployee());
+
+        $response = $this->post('/sales/addItems', ['ids' => [(string) $itemId]]);
+
+        $result = json_decode($response->getJSON(), true);
+        $this->assertTrue($result['success']);
+        $this->assertCount(1, $result['warnings']);
+    }
 }

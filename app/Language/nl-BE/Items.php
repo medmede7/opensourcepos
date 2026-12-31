@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Correctie hoeveelheid.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Aanpasbare omschrijving',
     'amount_entry'                       => 'Hoeveelheid',
     'bulk_edit'                          => 'Bewerk Selectie',

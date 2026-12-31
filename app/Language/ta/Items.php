@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'கையிருப்பு பொருட்களை கூட்டு அல்லது கழி',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'மாற்று விளக்கத்தை அனுமதி',
     'amount_entry'                       => 'தொகை உள்ளிடு',
     'bulk_edit'                          => 'மொத்த திருத்தம்',

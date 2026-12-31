@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Добавить/убрать товар.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Разрешить альтернативное описание',
     'amount_entry'                       => 'Ввод количества',
     'bulk_edit'                          => 'Массовое редактирование',

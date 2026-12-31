@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Dodavanje/skidanje s inventure',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Dozvoli Alt opis',
     'amount_entry'                       => '',
     'bulk_edit'                          => 'Zajedno uređenje',

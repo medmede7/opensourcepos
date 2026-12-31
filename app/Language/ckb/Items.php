@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'زیادکردن یان کەمکردنی جەرد.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'ڕێگە بدە بە دەربارەی جێگرەوە',
     'amount_entry'                       => 'داخڵکردنی بڕی پارە',
     'bulk_edit'                          => 'دەستکاریکردنی بە کۆمەڵ',

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'موجودی برای اضافه یا تفریق.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'اجازه توضیحات جایگزین',
     'amount_entry'                       => 'مقدار ورود',
     'bulk_edit'                          => 'ویرایش فله',

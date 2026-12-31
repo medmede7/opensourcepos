@@ -644,6 +644,83 @@ class Sales extends Secure_Controller
     }
 
     /**
+     * Unlike postAdd(), only accepts item IDs: an item whose barcode equals another item's ID
+     * is reported as failed, so the wrong item is never added to the cart.
+     */
+    public function postAddItems(): ResponseInterface
+    {
+        $itemIds = $this->request->getPost('ids');
+        $itemIds = is_array($itemIds) ? array_filter($itemIds, static fn(mixed $id): bool => is_string($id) && ctype_digit($id)) : [];
+        $itemLocation = $this->sale_lib->get_sale_location();
+
+        if ($itemIds === [] || $itemLocation === null) {
+            return $this->response->setJSON(['success' => false, 'message' => lang('Sales.unable_to_add_item'), 'warnings' => []]);
+        }
+
+        [$defaultDiscount, $discountType] = $this->getDefaultSaleDiscount();
+        $quantity = $this->sale_lib->get_mode() === 'return' ? '-1' : '1';
+        $addedCount = 0;
+        $failedIds = [];
+        $warnings = [];
+
+        foreach (array_unique($itemIds) as $itemId) {
+            $itemInfo = $this->item->get_info_by_id_or_number($itemId, false);
+            $discount = $defaultDiscount;
+
+            if (
+                empty($itemInfo)
+                || (int) $itemInfo->item_id !== (int) $itemId
+                || !$this->sale_lib->add_item($itemId, $itemLocation, $quantity, $discount, $discountType)
+            ) {
+                $failedIds[] = (int) $itemId;
+
+                continue;
+            }
+
+            $addedCount++;
+            $stockWarning = $this->sale_lib->out_of_stock((int) $itemId, $itemLocation);
+
+            if ($stockWarning !== '') {
+                $warnings[] = esc($itemInfo->name . ' - ' . $stockWarning);
+            }
+        }
+
+        $messages = [];
+
+        if ($addedCount > 0) {
+            $messages[] = lang('Items.added_to_cart', ['count' => $addedCount]);
+        }
+
+        if ($failedIds !== []) {
+            $messages[] = lang('Items.added_to_cart_failed', ['ids' => implode(', ', $failedIds)]);
+        }
+
+        return $this->response->setJSON([
+            'success'  => $failedIds === [],
+            'message'  => implode(' ', $messages),
+            'warnings' => $warnings,
+        ]);
+    }
+
+    /**
+     * @return array{string, int}
+     */
+    private function getDefaultSaleDiscount(): array
+    {
+        $customerId = $this->sale_lib->get_customer();
+
+        if ($customerId !== NEW_ENTRY) {
+            $customerInfo = $this->customer->getInfo($customerId);
+
+            if ((string) $customerInfo->discount !== '') {
+                return [(string) $customerInfo->discount, (int) $customerInfo->discount_type];
+            }
+        }
+
+        return [(string) $this->config['default_sales_discount'], (int) $this->config['default_sales_discount_type']];
+    }
+
+    /**
      * Edit an item in the sale. Used in app/Views/sales/register.php
      *
      * @noinspection PhpUnused

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Voorraad om toe te voegen of af te trekken.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Alternatieve beschrijving toestaan',
     'amount_entry'                       => 'Aantal vermelding',
     'bulk_edit'                          => 'Bewerken in bulk',

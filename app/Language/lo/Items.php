@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'ເພີ່ມຫລືຫລຸດປະລິມານສິນຄ້າໃນສາງ',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'ອະນຸຍາດໃຫ້ມີລາຍລະອຽດເສີມ',
     'amount_entry'                       => '',
     'bulk_edit'                          => 'ແກ້ໄຂເປັນກຸ່ມ',

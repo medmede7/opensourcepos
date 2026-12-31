@@ -80,6 +80,8 @@ class Items extends Secure_Controller
         $data['stock_location'] = $stockLocation ?: $this->item_lib->get_item_location();
         $data['stock_locations'] = $this->stock_location->get_allowed_locations();
 
+        $data['can_add_to_cart'] = $this->employee->has_module_grant('sales', $this->employee->get_logged_in_employee_info()->person_id);
+
         // Filters that will be loaded in the multiselect dropdown
         $data['filters'] = [
             'empty_upc'      => lang('Items.empty_upc_items'),

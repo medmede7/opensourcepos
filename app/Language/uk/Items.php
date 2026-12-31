@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Додати/видалити товар.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Дозволити альтернативний опис',
     'amount_entry'                       => 'Введення кількості',
     'bulk_edit'                          => 'Масове редагування',

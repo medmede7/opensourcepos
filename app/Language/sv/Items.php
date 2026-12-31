@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Lager att lägga till eller ta bort.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Tillåt alternativ beskrivning',
     'amount_entry'                       => 'Belopp',
     'bulk_edit'                          => 'Massändra',

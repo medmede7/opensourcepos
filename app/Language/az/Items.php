@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'İnventarı artırmaq və ya azaltmaq.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Alternativ Təsvirə İcazə Ver',
     'amount_entry'                       => 'Məbləğ Əlavəsi',
     'bulk_edit'                          => 'Kütləvi Redaktə',

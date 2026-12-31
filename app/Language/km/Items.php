@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => "ស្តុក\u{200b} សំរាប់បន្ថែម រឺក៏ដកទំនិញ។",
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'យល់ព្រម ចំពោះការពិព៌ណនា ផ្សេងទៀត',
     'amount_entry'                       => 'ចំនួន ត្រូវបញ្ជូល',
     'bulk_edit'                          => 'កែប្រែជាក្រុម',

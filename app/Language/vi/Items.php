@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'add_minus'                          => 'Hàng tồn kho để thêm hay bớt.',
+    'add_to_cart'                        => '',
+    'added_to_cart'                      => '',
+    'added_to_cart_failed'               => '',
     'allow_alt_description'              => 'Cho phép Mô tả thay thế',
     'amount_entry'                       => 'Đầu mục tổng số',
     'bulk_edit'                          => 'Sửa hàng loạt',
